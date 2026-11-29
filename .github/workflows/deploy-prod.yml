@@ -22,5 +22,5 @@ jobs:
   deploy:
     if: github.event_name == 'workflow_dispatch'
     uses: agusnarvaez/bapps-workflows/.github/workflows/deploy-vps.yml@v1
-    with: { app: bapps-front, env: prod, health-url: 'https://bapps.com.ar/version.json', build-dir: dist, build-command: 'pnpm build:prerender' }
+    with: { app: bapps-front, env: prod, health-url: 'https://bapps.com.ar/version.json', build-dir: dist, build-command: 'NEXT_PUBLIC_MAILING_API_URL=https://mailing-api.bapps.com.ar pnpm build:prerender' }
     secrets: inherit
