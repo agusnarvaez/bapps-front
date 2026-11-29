@@ -9,7 +9,7 @@ Este repositorio alberga el codigo fuente del frontend para nuestro negocio de s
 
 ## Variables de entorno publicas
 
-- `NEXT_PUBLIC_MAILING_API_URL`: URL base de `mailing-api` para el formulario de contacto (por ejemplo `https://mailing-api.fly.dev`).
+- `NEXT_PUBLIC_MAILING_API_URL`: URL base de `mailing-api` para el formulario de contacto (por ejemplo `https://mailing-api.bapps.com.ar`).
 
 ## Deploy y operación
 

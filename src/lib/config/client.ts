@@ -20,6 +20,6 @@ function readPublicStringEnv(
 export const clientConfig = {
   mailingApiUrl: readPublicStringEnv(
     PUBLIC_ENV.NEXT_PUBLIC_MAILING_API_URL,
-    "https://mailing-api.fly.dev"
+    "https://mailing-api.bapps.com.ar"
   ),
 } as const;
