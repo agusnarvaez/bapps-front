@@ -147,7 +147,7 @@ function ProjectCard({
           <div className="absolute inset-0 flex items-center justify-center bg-bapps-purple/0 transition-all duration-500 group-hover:bg-bapps-purple/20">
             <motion.div
               initial={false}
-              className="rounded-full bg-white/10 p-4 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 scale-75"
+              className="rounded-full bg-white/10 p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 scale-75"
             >
               <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -156,7 +156,7 @@ function ProjectCard({
           </div>
 
           {/* Category badge */}
-          <div className="absolute left-4 top-4 rounded-full bg-bapps-purple/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          <div className="absolute left-4 top-4 rounded-full bg-bapps-purple/80 px-3 py-1 text-xs font-medium text-white">
             {project.category}
           </div>
         </div>

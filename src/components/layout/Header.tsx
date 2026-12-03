@@ -73,7 +73,7 @@ export default function Header() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           scrolled
-            ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-lg shadow-black/10"
+            ? "bg-background/95 border-b border-border shadow-lg shadow-black/10"
             : "bg-transparent"
         )}
       >

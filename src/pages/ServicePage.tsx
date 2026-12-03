@@ -117,7 +117,7 @@ export default function ServicePage({ slug }: { slug: string }) {
       {/* Hero */}
       <section className="relative flex min-h-[70vh] items-center overflow-hidden pt-24 pb-16">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bapps-purple/[0.06] via-transparent to-transparent" />
-        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-bapps-purple/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple/10 to-transparent" />
 
         <div ref={heroRef} className="relative mx-auto max-w-7xl px-6">
           <motion.div
@@ -264,8 +264,8 @@ export default function ServicePage({ slug }: { slug: string }) {
           <div className="relative overflow-hidden rounded-3xl">
             <div className="absolute inset-0 bg-gradient-to-br from-bapps-purple via-bapps-purple-dark to-background-tertiary" />
             <div className="absolute inset-0 opacity-30">
-              <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-bapps-yellow/20 blur-[80px] animate-pulse" />
-              <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-bapps-purple-light/30 blur-[80px] animate-pulse [animation-delay:1s]" />
+              <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full scale-150 bg-radial-[closest-side] from-bapps-yellow/20 to-transparent animate-pulse" />
+              <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple-light/30 to-transparent animate-pulse [animation-delay:1s]" />
             </div>
             <div className="relative px-8 py-20 text-center md:px-16 md:py-24">
               <h2 className="font-[family-name:var(--font-display)] text-4xl tracking-tight text-white sm:text-5xl">
