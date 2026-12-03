@@ -1,163 +1,99 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const HOVER_SELECTOR =
   "a, button, [role='button'], input, textarea, select, [data-cursor-hover]";
 
+// The pointer itself is a native CSS cursor (.custom-cursor in globals.css):
+// the OS moves it, so it never freezes when the page is busy. JS only draws
+// the decorative ring that trails behind.
 export default function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const trailRef = useRef<HTMLDivElement>(null);
-  const pos = useRef({ x: 0, y: 0 });
-  const trailPos = useRef({ x: 0, y: 0 });
-  // All mutable cursor state lives in a single ref — no React re-renders
-  const state = useRef({ hovering: false, clicking: false, visible: false });
-  const rafRef = useRef<number>(0);
+  const ringRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  // Apply visual state directly to the DOM, bypassing React
-  const applyStyles = useCallback(() => {
-    const { hovering, clicking, visible } = state.current;
-    const cursor = cursorRef.current;
-    const trail = trailRef.current;
-    if (!cursor || !trail) return;
-
-    const dotSize = hovering ? 48 : clicking ? 6 : 10;
-    cursor.style.width = `${dotSize}px`;
-    cursor.style.height = `${dotSize}px`;
-    // Translucent on hover so the text under it stays readable
-    cursor.style.opacity = !visible ? "0" : hovering ? "0.25" : "1";
-    cursor.style.backgroundColor = hovering ? "var(--bapps-yellow)" : "#fff";
-
-    const ringSize = hovering ? 56 : 36;
-    trail.style.width = `${ringSize}px`;
-    trail.style.height = `${ringSize}px`;
-    trail.style.opacity = visible ? "0.5" : "0";
-    trail.style.borderColor = hovering
-      ? "var(--bapps-yellow)"
-      : "var(--bapps-purple)";
-  }, []);
-
-  // RAF loop only handles transforms, and stops once the trail catches up
-  const animate = useCallback(() => {
-    trailPos.current.x += (pos.current.x - trailPos.current.x) * 0.15;
-    trailPos.current.y += (pos.current.y - trailPos.current.y) * 0.15;
-
-    if (cursorRef.current) {
-      cursorRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
-    }
-    if (trailRef.current) {
-      trailRef.current.style.transform = `translate3d(${trailPos.current.x}px, ${trailPos.current.y}px, 0)`;
-    }
-
-    const settled =
-      Math.abs(pos.current.x - trailPos.current.x) < 0.1 &&
-      Math.abs(pos.current.y - trailPos.current.y) < 0.1;
-    rafRef.current = settled ? 0 : requestAnimationFrame(animate);
-  }, []);
-
   useEffect(() => {
-    const isTouchDevice =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice || reduced) return;
+    const ring = ringRef.current;
+    if (!ring || reduced || !window.matchMedia?.("(pointer: fine)").matches) return;
+
+    const root = document.documentElement;
+    const target = { x: 0, y: 0 };
+    const trail = { x: 0, y: 0 };
+    let scale = 1;
+    let hovering = false;
+    let visible = false;
+    let raf = 0;
+    let last = 0;
+
+    const animate = (now: number) => {
+      // Time-based easing: same feel at 60, 120 or 240 Hz, and it catches up
+      // after a dropped frame (0.85 per 60 Hz frame).
+      const k = 1 - Math.pow(0.85, (last ? now - last : 16.7) / 16.7);
+      last = now;
+      const targetScale = hovering ? 1.55 : 1;
+      trail.x += (target.x - trail.x) * k;
+      trail.y += (target.y - trail.y) * k;
+      scale += (targetScale - scale) * k;
+      ring.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0) scale(${scale})`;
+
+      const settled =
+        Math.abs(target.x - trail.x) < 0.1 &&
+        Math.abs(target.y - trail.y) < 0.1 &&
+        Math.abs(targetScale - scale) < 0.005;
+      raf = settled ? 0 : requestAnimationFrame(animate);
+    };
+    const start = () => {
+      if (raf) return;
+      last = 0;
+      raf = requestAnimationFrame(animate);
+    };
 
     const onMouseMove = (e: MouseEvent) => {
-      pos.current = { x: e.clientX, y: e.clientY };
-      if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
-      if (!state.current.visible) {
-        state.current.visible = true;
-        applyStyles();
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!visible) {
+        visible = true;
+        trail.x = target.x;
+        trail.y = target.y;
+        ring.style.opacity = "0.5";
       }
+      start();
     };
-
-    const onMouseDown = () => {
-      state.current.clicking = true;
-      applyStyles();
-    };
-    const onMouseUp = () => {
-      state.current.clicking = false;
-      applyStyles();
+    const onMouseOver = (e: MouseEvent) => {
+      const next = !!(e.target as Element).closest(HOVER_SELECTOR);
+      if (next === hovering) return;
+      hovering = next;
+      ring.style.borderColor = hovering
+        ? "var(--bapps-yellow)"
+        : "var(--bapps-purple)";
+      start();
     };
     const onMouseLeave = () => {
-      state.current.visible = false;
-      applyStyles();
-    };
-    const onMouseEnter = () => {
-      state.current.visible = true;
-      applyStyles();
+      visible = false;
+      ring.style.opacity = "0";
     };
 
-    const onMouseOver = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest(HOVER_SELECTOR)) {
-        state.current.hovering = true;
-        applyStyles();
-      }
-    };
-    const onMouseOut = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest(HOVER_SELECTOR)) {
-        state.current.hovering = false;
-        applyStyles();
-      }
-    };
-
-    document.addEventListener("mousemove", onMouseMove);
-    document.addEventListener("mousedown", onMouseDown);
-    document.addEventListener("mouseup", onMouseUp);
-    document.addEventListener("mouseover", onMouseOver);
-    document.addEventListener("mouseout", onMouseOut);
-    document.documentElement.addEventListener("mouseleave", onMouseLeave);
-    document.documentElement.addEventListener("mouseenter", onMouseEnter);
-    document.documentElement.style.cursor = "none";
+    root.classList.add("custom-cursor");
+    document.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("mouseover", onMouseOver, { passive: true });
+    root.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
+      root.classList.remove("custom-cursor");
       document.removeEventListener("mousemove", onMouseMove);
-      document.removeEventListener("mousedown", onMouseDown);
-      document.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseover", onMouseOver);
-      document.removeEventListener("mouseout", onMouseOut);
-      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
-      document.documentElement.removeEventListener("mouseenter", onMouseEnter);
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = 0;
-      document.documentElement.style.cursor = "";
+      root.removeEventListener("mouseleave", onMouseLeave);
+      cancelAnimationFrame(raf);
+      ring.style.opacity = "0";
     };
-  }, [animate, applyStyles, reduced]);
-
-  if (typeof window !== "undefined") {
-    const isTouchDevice =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice || reduced) return null;
-  }
+  }, [reduced]);
 
   return (
-    <>
-      {/* Main dot — initial styles, rest applied via applyStyles() */}
-      <div
-        ref={cursorRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,opacity,background-color] duration-200 ease-out"
-        style={{
-          width: 10,
-          height: 10,
-          opacity: 0,
-          backgroundColor: "#fff",
-          willChange: "transform",
-        }}
-      />
-      {/* Trail ring */}
-      <div
-        ref={trailRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9998] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,opacity,border-color] duration-300 ease-out"
-        style={{
-          width: 36,
-          height: 36,
-          opacity: 0,
-          borderColor: "var(--bapps-purple)",
-          willChange: "transform",
-        }}
-      />
-    </>
+    <div
+      ref={ringRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed -top-[18px] -left-[18px] z-[9998] h-9 w-9 rounded-full border border-bapps-purple opacity-0 transition-[opacity,border-color] duration-300 will-change-transform"
+    />
   );
 }
