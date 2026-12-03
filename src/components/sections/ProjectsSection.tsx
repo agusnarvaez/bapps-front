@@ -109,7 +109,7 @@ export default function ProjectsSection({
                 <div className="absolute inset-0 bg-gradient-to-t from-background-secondary to-transparent" />
 
                 {/* Category badge */}
-                <div className="absolute left-4 top-4 rounded-full bg-bapps-purple/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                <div className="absolute left-4 top-4 rounded-full bg-bapps-purple/80 px-3 py-1 text-xs font-medium text-white">
                   {project.category}
                 </div>
               </div>

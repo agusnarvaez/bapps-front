@@ -26,7 +26,8 @@ export default function CustomCursor() {
     const dotSize = hovering ? 48 : clicking ? 6 : 10;
     cursor.style.width = `${dotSize}px`;
     cursor.style.height = `${dotSize}px`;
-    cursor.style.opacity = visible ? "1" : "0";
+    // Translucent on hover so the text under it stays readable
+    cursor.style.opacity = !visible ? "0" : hovering ? "0.25" : "1";
     cursor.style.backgroundColor = hovering ? "var(--bapps-yellow)" : "#fff";
 
     const ringSize = hovering ? 56 : 36;
@@ -135,7 +136,7 @@ export default function CustomCursor() {
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] -translate-x-1/2 -translate-y-1/2 mix-blend-difference rounded-full transition-[width,height,opacity,background-color] duration-200 ease-out"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,opacity,background-color] duration-200 ease-out"
         style={{
           width: 10,
           height: 10,

@@ -65,7 +65,7 @@ export default function LoadingScreen() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: [0.5, 1.2, 1], opacity: [0, 0.6, 0.3] }}
             transition={{ duration: 0.9, ease: "easeOut" }}
-            className="absolute h-64 w-64 rounded-full bg-bapps-purple/20 blur-[80px]"
+            className="absolute h-64 w-64 rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple/20 to-transparent"
           />
 
           {/* Logo mark — stylized "B" */}

@@ -91,7 +91,7 @@ export default function ServicesSection() {
   return (
     <section id="servicios" className="relative py-32">
       {/* Background accent */}
-      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-bapps-purple/5 blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[800px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple/5 to-transparent" />
 
       <div ref={ref} className="relative mx-auto max-w-7xl px-6">
         {/* Header */}

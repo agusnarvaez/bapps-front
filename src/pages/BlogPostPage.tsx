@@ -109,7 +109,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
       {/* Hero */}
       <section className="relative pt-32 pb-12">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bapps-purple/[0.05] via-transparent to-transparent" />
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full bg-bapps-purple/8 blur-[100px]" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple/8 to-transparent" />
 
         <div className="relative mx-auto max-w-3xl px-6">
           {/* Breadcrumb */}
@@ -234,8 +234,8 @@ export default function BlogPostPage({ slug }: { slug: string }) {
           <div className="relative overflow-hidden rounded-3xl">
             <div className="absolute inset-0 bg-gradient-to-br from-bapps-purple via-bapps-purple-dark to-background-tertiary" />
             <div className="absolute inset-0 opacity-30">
-              <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-bapps-yellow/20 blur-[80px] animate-pulse" />
-              <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-bapps-purple-light/30 blur-[80px] animate-pulse [animation-delay:1s]" />
+              <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full scale-150 bg-radial-[closest-side] from-bapps-yellow/20 to-transparent animate-pulse" />
+              <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple-light/30 to-transparent animate-pulse [animation-delay:1s]" />
             </div>
             <div className="relative px-8 py-16 text-center md:px-12">
               <p className="mb-2 text-sm font-medium uppercase tracking-widest text-white/60">¿Listo para arrancar?</p>

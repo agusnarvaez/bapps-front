@@ -22,8 +22,8 @@ export default function CTASection() {
           {/* Animated gradient background */}
           <div className="absolute inset-0 bg-gradient-to-br from-bapps-purple via-bapps-purple-dark to-background-tertiary" />
           <div className="absolute inset-0 opacity-30">
-            <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-bapps-yellow/20 blur-[80px] animate-pulse" />
-            <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-bapps-purple-light/30 blur-[80px] animate-pulse [animation-delay:1s]" />
+            <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full scale-150 bg-radial-[closest-side] from-bapps-yellow/20 to-transparent animate-pulse" />
+            <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple-light/30 to-transparent animate-pulse [animation-delay:1s]" />
           </div>
 
           {/* Grid pattern overlay */}

@@ -59,7 +59,7 @@ export default function WhyUsSection() {
   return (
     <section id="por-que-nosotros" className="relative py-32">
       {/* Background accent */}
-      <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-bapps-yellow/3 blur-[140px]" />
+      <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-yellow/3 to-transparent" />
 
       <div ref={ref} className="relative mx-auto max-w-7xl px-6">
         {/* Header */}
