@@ -215,6 +215,14 @@
       "enterprise": "Más de $5.000 USD",
       "unknown": "No estoy seguro"
     },
+    "errors": {
+      "projectType": "Elegí un tipo de proyecto.",
+      "description": "Contanos un poco más (mínimo 10 caracteres).",
+      "timeline": "Elegí cuándo lo necesitás.",
+      "budget": "Elegí un presupuesto.",
+      "name": "Ingresá tu nombre (mínimo 2 letras).",
+      "email": "Ingresá un email válido."
+    },
     "submit": "Enviar cotización",
     "success": "¡Mensaje enviado! Te contactaremos pronto.",
     "error": "No pudimos enviar tu mensaje. Intentá nuevamente en unos minutos.",

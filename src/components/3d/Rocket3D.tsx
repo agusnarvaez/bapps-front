@@ -302,9 +302,10 @@ function Orbs() {
   );
 }
 
-export default function Rocket3D() {
+export default function Rocket3D({ active = true }: { active?: boolean }) {
   return (
     <Canvas
+      frameloop={active ? "always" : "never"}
       camera={{ position: [0, 0.3, 5], fov: 42 }}
       style={{ pointerEvents: "none" }}
       dpr={[1, 1.5]}

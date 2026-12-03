@@ -89,7 +89,7 @@ export default function WhyUsSection() {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 + i * 0.08, duration: 0.5 }}
-              className="group rounded-2xl border border-border bg-background-secondary p-7 transition-all duration-300 hover:border-bapps-purple/35 hover:bg-background-tertiary hover:shadow-lg hover:shadow-bapps-purple/5"
+              className="group rounded-2xl border border-border bg-background-secondary p-7 transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-bapps-purple/35 hover:bg-background-tertiary hover:shadow-lg hover:shadow-bapps-purple/5"
             >
               {/* Icon */}
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-bapps-purple/10 text-bapps-purple transition-all duration-300 group-hover:bg-bapps-purple/20 group-hover:shadow-md group-hover:shadow-bapps-purple/10">

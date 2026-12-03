@@ -121,9 +121,15 @@ export default function ParticlesBackground() {
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove);
 
-    rafRef.current = requestAnimationFrame(animate);
+    // Only animate while the hero is on screen
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(rafRef.current);
+      if (entry.isIntersecting) rafRef.current = requestAnimationFrame(animate);
+    });
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       cancelAnimationFrame(rafRef.current);

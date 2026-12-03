@@ -129,6 +129,17 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Scroll hint in the hero (CSS: runs on the compositor, no JS per frame) */
+@keyframes scroll-hint {
+  50% {
+    transform: translateY(var(--hint-y));
+  }
+}
+
+.scroll-hint {
+  animation: scroll-hint 2s ease-in-out infinite;
+}
+
 /* Shimmer hover effect for CTA buttons */
 @keyframes shimmer {
   0% {

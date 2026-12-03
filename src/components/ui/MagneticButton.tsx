@@ -86,7 +86,14 @@ export default function MagneticButton({
   const motionProps = reduced
     ? {}
     : {
-        style: { x: springX, y: springY },
+        style: {
+          x: springX,
+          y: springY,
+          // The spring writes transform every frame: a CSS transition on
+          // transform (transition-all) restarts each time and drags behind.
+          transitionProperty:
+            "color, background-color, border-color, box-shadow, scale",
+        },
         onMouseMove: handleMouseMove,
         onMouseLeave: handleMouseLeave,
       };

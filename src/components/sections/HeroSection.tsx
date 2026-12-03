@@ -5,10 +5,12 @@ import { motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import ParticlesBackground from "@/components/animations/ParticlesBackground";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useInView } from "@/hooks/useInView";
 import { useDeferredMount } from "@/hooks/useDeferredMount";
 import MagneticButton from "@/components/ui/MagneticButton";
 
-const Rocket3D = dynamic(() => import("@/components/3d/Rocket3D"), {
+// If the chunk fails to download, the page renders without the rocket
+const Rocket3D = dynamic<{ active?: boolean }>(() => import("@/components/3d/Rocket3D").catch(() => ({ default: () => null })), {
   ssr: false,
   loading: () => <div className="h-full w-full" />,
 });
@@ -20,6 +22,11 @@ export default function HeroSection() {
   // The 3D rocket is an 895KB chunk — deferring its mount keeps it off
   // the critical path so it doesn't compete with LCP text/fonts.
   const rocketReady = useDeferredMount(1200);
+
+  // The container is display:none below lg, so there it never intersects and
+  // the chunk is never downloaded. Off screen, the scene stops rendering.
+  const { ref: rocketRef, inView: rocketInView } = useInView({ threshold: 0, once: false });
+  const { ref: rocketSeenRef, inView: rocketSeen } = useInView({ threshold: 0 });
 
   const titleParts = t("title").split(t("highlight"));
 
@@ -36,11 +43,11 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-[1] h-32 bg-gradient-to-t from-background to-transparent" />
 
       {/* 3D Rocket - desktop only, skip when reduced motion */}
-      {!reduced && rocketReady && (
-        <div className="pointer-events-none absolute right-0 top-0 z-[2] hidden h-full w-1/2 lg:block">
-          <Rocket3D />
+      <div ref={rocketRef} className="pointer-events-none absolute right-0 top-0 z-[2] hidden h-full w-1/2 lg:block">
+        <div ref={rocketSeenRef} className="h-full w-full">
+          {!reduced && rocketReady && rocketSeen && <Rocket3D active={rocketInView} />}
         </div>
-      )}
+      </div>
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-32">
@@ -180,19 +187,11 @@ export default function HeroSection() {
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
         aria-hidden="true"
       >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
-        >
+        <div className="scroll-hint flex flex-col items-center gap-2 [--hint-y:8px]">
           <div className="h-10 w-6 rounded-full border-2 border-foreground-subtle p-1">
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="h-2 w-2 rounded-full bg-bapps-purple"
-            />
+            <div className="scroll-hint h-2 w-2 rounded-full bg-bapps-purple [--hint-y:12px]" />
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );

@@ -215,6 +215,14 @@
       "enterprise": "Over $5,000 USD",
       "unknown": "Not sure"
     },
+    "errors": {
+      "projectType": "Choose a project type.",
+      "description": "Tell us a bit more (at least 10 characters).",
+      "timeline": "Choose when you need it.",
+      "budget": "Choose a budget.",
+      "name": "Enter your name (at least 2 letters).",
+      "email": "Enter a valid email."
+    },
     "submit": "Send quote request",
     "success": "Message sent! We'll reach out soon.",
     "error": "We could not send your message. Please try again in a few minutes.",
