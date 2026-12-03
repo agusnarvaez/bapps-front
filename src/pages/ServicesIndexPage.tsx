@@ -105,7 +105,7 @@ export default function ServicesIndexPage() {
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.1 + i * 0.06, duration: 0.5 }}
                   onClick={() => navigateTo(`/${locale}/servicios/${slug}/`)}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-background-secondary p-8 text-left transition-all duration-300 hover:border-bapps-purple/30 hover:bg-background-tertiary"
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-background-secondary p-8 text-left transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-bapps-purple/30 hover:bg-background-tertiary"
                 >
                   <h2 className="mb-2 text-xl font-semibold text-foreground transition-colors group-hover:text-bapps-purple-light">
                     {t(`items.${key}.title`)}

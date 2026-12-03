@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { clientConfig } from "@/lib/config/client";
 
 const formSchema = z.object({
@@ -197,18 +196,6 @@ export default function CotizadorWizard() {
 
   return (
     <section className="relative min-h-screen pt-32 pb-24">
-      {/* Background astronaut */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Image
-          src="/images/home-background-astronaut.jpg"
-          alt=""
-          fill
-          className="object-cover opacity-[0.03]"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background" />
-      </div>
-
       <div className="relative mx-auto max-w-2xl px-6">
         {/* Header */}
         <motion.div
@@ -334,7 +321,7 @@ export default function CotizadorWizard() {
                       ))}
                     </div>
                     {errors.projectType && (
-                      <p className="mt-3 text-sm text-red-400">Seleccioná un tipo de proyecto</p>
+                      <p role="alert" className="mt-3 text-sm text-red-400">{t("errors.projectType")}</p>
                     )}
                   </motion.div>
                 )}
@@ -363,7 +350,7 @@ export default function CotizadorWizard() {
                           placeholder="..."
                         />
                         {errors.description && (
-                          <p className="mt-1 text-sm text-red-400">{errors.description.message}</p>
+                          <p role="alert" className="mt-1 text-sm text-red-400">{t("errors.description")}</p>
                         )}
                       </div>
                       <div>
@@ -426,7 +413,7 @@ export default function CotizadorWizard() {
                           ))}
                         </div>
                         {errors.timeline && (
-                          <p className="mt-2 text-sm text-red-400">{errors.timeline.message}</p>
+                          <p role="alert" className="mt-2 text-sm text-red-400">{t("errors.timeline")}</p>
                         )}
                       </div>
                       <div>
@@ -450,7 +437,7 @@ export default function CotizadorWizard() {
                           ))}
                         </div>
                         {errors.budget && (
-                          <p className="mt-2 text-sm text-red-400">{errors.budget.message}</p>
+                          <p role="alert" className="mt-2 text-sm text-red-400">{t("errors.budget")}</p>
                         )}
                       </div>
                     </div>
@@ -481,7 +468,7 @@ export default function CotizadorWizard() {
                             className="w-full rounded-xl border border-border bg-background-tertiary px-4 py-3 text-foreground placeholder-foreground-subtle transition-colors focus:border-bapps-purple focus:outline-none"
                           />
                           {errors.name && (
-                            <p className="mt-1 text-sm text-red-400">{errors.name.message}</p>
+                            <p role="alert" className="mt-1 text-sm text-red-400">{t("errors.name")}</p>
                           )}
                         </div>
                         <div>
@@ -494,7 +481,7 @@ export default function CotizadorWizard() {
                             className="w-full rounded-xl border border-border bg-background-tertiary px-4 py-3 text-foreground placeholder-foreground-subtle transition-colors focus:border-bapps-purple focus:outline-none"
                           />
                           {errors.email && (
-                            <p className="mt-1 text-sm text-red-400">{errors.email.message}</p>
+                            <p role="alert" className="mt-1 text-sm text-red-400">{t("errors.email")}</p>
                           )}
                         </div>
                       </div>
@@ -543,7 +530,10 @@ export default function CotizadorWizard() {
                 )}
 
                 {step < TOTAL_STEPS ? (
+                  // key: si React reusa este botón como submit, el click de "Siguiente"
+                  // puede enviar el formulario y mostrar errores antes de tiempo.
                   <button
+                    key="next"
                     type="button"
                     onClick={goNext}
                     className="flex items-center gap-2 rounded-full bg-bapps-purple px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-bapps-purple-dark hover:shadow-lg hover:shadow-bapps-purple/25"
@@ -555,6 +545,7 @@ export default function CotizadorWizard() {
                   </button>
                 ) : (
                   <button
+                    key="submit"
                     type="submit"
                     disabled={sending}
                     className="flex items-center gap-2 rounded-full bg-bapps-yellow px-8 py-2.5 text-sm font-bold text-background transition-all duration-300 hover:bg-bapps-yellow-dark hover:shadow-lg hover:shadow-bapps-yellow/25 disabled:opacity-50"

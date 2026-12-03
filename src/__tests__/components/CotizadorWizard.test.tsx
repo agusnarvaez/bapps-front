@@ -62,8 +62,27 @@ describe("CotizadorWizard", () => {
     // Click next without selecting type
     await user.click(screen.getByText("contact.next"));
 
+    expect(await screen.findByText("contact.errors.projectType")).toBeInTheDocument();
     // Should still be on step 1 (error shown or still showing project types)
     expect(screen.getByText("contact.projectTypes.webapp")).toBeInTheDocument();
+  });
+
+  it("shows translated errors on submit, and none before", async () => {
+    const user = userEvent.setup();
+    await user.click(screen.getByText("contact.projectTypes.webapp"));
+    await user.click(screen.getByText("contact.next"));
+    await user.click(screen.getByText("contact.next"));
+    expect(await screen.findByText("contact.errors.description")).toBeInTheDocument();
+    await user.type(screen.getAllByRole("textbox")[0], "Una app de gestión");
+    await user.click(screen.getByText("contact.next"));
+    await user.click(await screen.findByText("contact.timelineOptions.flexible"));
+    await user.click(screen.getByText("contact.budgetOptions.unknown"));
+    await user.click(screen.getByText("contact.next"));
+    const submit = await screen.findByText("contact.submit");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await user.click(submit);
+    expect(await screen.findByText("contact.errors.name")).toBeInTheDocument();
+    expect(screen.getByText("contact.errors.email")).toBeInTheDocument();
   });
 
   it("shows back button on step 2", async () => {

@@ -22,7 +22,7 @@ function PostCard({ post, index, locale }: { post: BlogPost; index: number; loca
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.05 + index * 0.07, duration: 0.5 }}
-      className="group flex flex-col rounded-2xl border border-border bg-background-secondary p-6 transition-all duration-300 hover:border-bapps-purple/30 hover:bg-background-tertiary"
+      className="group flex flex-col rounded-2xl border border-border bg-background-secondary p-6 transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-bapps-purple/30 hover:bg-background-tertiary"
     >
       {post.tags && post.tags.length > 0 && (
         <div className="mb-4 flex flex-wrap gap-2">

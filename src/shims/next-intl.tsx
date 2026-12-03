@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   type ReactNode,
@@ -68,8 +69,13 @@ export function useTranslations(namespace?: string) {
     );
   }
 
-  return (key: string) => {
-    const fullPath = namespace ? `${namespace}.${key}` : key;
-    return getValueFromPath(context.messages, fullPath) ?? fullPath;
-  };
+  const { messages } = context;
+  // Stable identity: effects that depend on t must not re-run every render
+  return useCallback(
+    (key: string) => {
+      const fullPath = namespace ? `${namespace}.${key}` : key;
+      return getValueFromPath(messages, fullPath) ?? fullPath;
+    },
+    [messages, namespace]
+  );
 }

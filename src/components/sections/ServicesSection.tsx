@@ -125,7 +125,7 @@ export default function ServicesSection() {
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.5 }}
               >
                 <TiltCard
-                  className={`group relative h-full overflow-hidden rounded-2xl border bg-background-secondary p-8 transition-all duration-500 ${
+                  className={`group relative h-full overflow-hidden rounded-2xl border bg-background-secondary p-8 transition-[color,background-color,border-color,box-shadow] duration-500 ${
                     isOpen
                       ? "border-bapps-purple/50 bg-background-tertiary"
                       : "border-border hover:border-bapps-purple/30 hover:bg-background-tertiary"

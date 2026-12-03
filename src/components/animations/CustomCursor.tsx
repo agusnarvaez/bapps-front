@@ -38,7 +38,7 @@ export default function CustomCursor() {
       : "var(--bapps-purple)";
   }, []);
 
-  // RAF loop only handles transforms — no state reads
+  // RAF loop only handles transforms, and stops once the trail catches up
   const animate = useCallback(() => {
     trailPos.current.x += (pos.current.x - trailPos.current.x) * 0.15;
     trailPos.current.y += (pos.current.y - trailPos.current.y) * 0.15;
@@ -50,7 +50,10 @@ export default function CustomCursor() {
       trailRef.current.style.transform = `translate3d(${trailPos.current.x}px, ${trailPos.current.y}px, 0)`;
     }
 
-    rafRef.current = requestAnimationFrame(animate);
+    const settled =
+      Math.abs(pos.current.x - trailPos.current.x) < 0.1 &&
+      Math.abs(pos.current.y - trailPos.current.y) < 0.1;
+    rafRef.current = settled ? 0 : requestAnimationFrame(animate);
   }, []);
 
   useEffect(() => {
@@ -60,6 +63,7 @@ export default function CustomCursor() {
 
     const onMouseMove = (e: MouseEvent) => {
       pos.current = { x: e.clientX, y: e.clientY };
+      if (!rafRef.current) rafRef.current = requestAnimationFrame(animate);
       if (!state.current.visible) {
         state.current.visible = true;
         applyStyles();
@@ -105,18 +109,6 @@ export default function CustomCursor() {
     document.documentElement.addEventListener("mouseenter", onMouseEnter);
     document.documentElement.style.cursor = "none";
 
-    // Defer starting the perpetual rAF loop so it doesn't compete with the
-    // initial paint — listeners are cheap and can bind immediately.
-    let idleId: number | ReturnType<typeof setTimeout>;
-    const startLoop = () => {
-      rafRef.current = requestAnimationFrame(animate);
-    };
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(startLoop, { timeout: 500 });
-    } else {
-      idleId = setTimeout(startLoop, 200);
-    }
-
     return () => {
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mousedown", onMouseDown);
@@ -125,12 +117,8 @@ export default function CustomCursor() {
       document.removeEventListener("mouseout", onMouseOut);
       document.documentElement.removeEventListener("mouseleave", onMouseLeave);
       document.documentElement.removeEventListener("mouseenter", onMouseEnter);
-      if (typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId as number);
-      } else {
-        clearTimeout(idleId as ReturnType<typeof setTimeout>);
-      }
       cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
       document.documentElement.style.cursor = "";
     };
   }, [animate, applyStyles, reduced]);

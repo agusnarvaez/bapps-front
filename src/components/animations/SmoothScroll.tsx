@@ -26,20 +26,21 @@ export default function SmoothScroll({
     lenisRef.current = lenis;
     setLenis(lenis);
 
+    let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
     // Defer starting the perpetual rAF loop past first paint — native
     // scroll works fine for the ~200-500ms until this kicks in.
     let idleId: number | ReturnType<typeof setTimeout>;
     if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(() => requestAnimationFrame(raf), {
+      idleId = window.requestIdleCallback(() => { rafId = requestAnimationFrame(raf); }, {
         timeout: 500,
       });
     } else {
-      idleId = setTimeout(() => requestAnimationFrame(raf), 200);
+      idleId = setTimeout(() => { rafId = requestAnimationFrame(raf); }, 200);
     }
 
     return () => {
@@ -48,6 +49,7 @@ export default function SmoothScroll({
       } else {
         clearTimeout(idleId as ReturnType<typeof setTimeout>);
       }
+      cancelAnimationFrame(rafId);
       setLenis(null);
       lenis.destroy();
     };
