@@ -142,10 +142,96 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- ponytail: the 10 other blog URLs that used to be here don't exist in
-       Sanity yet — they were prerendering to the 404 page (HTTP 200, wrong
-       content) and Google was indexing 404s as if they were real posts.
-       Add each one back once it's actually published. -->
+  <!-- Blog: Cómo saber cuánto vendió tu negocio hoy sin estar presente -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/como-saber-cuanto-vendio-tu-negocio-hoy-sin-estar-presente/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/como-saber-cuanto-vendio-tu-negocio-hoy-sin-estar-presente/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/como-saber-cuanto-vendio-tu-negocio-hoy-sin-estar-presente/" />
+    <lastmod>2026-06-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Por qué tu negocio pierde clientes mientras dormís -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/por-que-tu-negocio-pierde-clientes-mientras-dormis/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/por-que-tu-negocio-pierde-clientes-mientras-dormis/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/por-que-tu-negocio-pierde-clientes-mientras-dormis/" />
+    <lastmod>2026-06-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: ¿Qué pasa con tu negocio si mañana se enferma el que sabe todo? -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/que-pasa-con-tu-negocio-si-se-enferma-el-que-sabe-todo/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/que-pasa-con-tu-negocio-si-se-enferma-el-que-sabe-todo/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/que-pasa-con-tu-negocio-si-se-enferma-el-que-sabe-todo/" />
+    <lastmod>2026-06-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Cada semana, alguien busca lo que vos hacés en Google. ¿Aparecés? -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/negocio-no-aparece-en-google-clientes-perdidos/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/negocio-no-aparece-en-google-clientes-perdidos/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/negocio-no-aparece-en-google-clientes-perdidos/" />
+    <lastmod>2026-06-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Tu competencia ya tiene app. Vos seguís atendiendo por WhatsApp. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/tu-competencia-tiene-app-vos-atendiendo-whatsapp/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/tu-competencia-tiene-app-vos-atendiendo-whatsapp/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/tu-competencia-tiene-app-vos-atendiendo-whatsapp/" />
+    <lastmod>2026-06-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Tardaste 3 días en mandar el presupuesto. Tu competencia, 3 minutos. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/tardaste-en-cotizar-perdiste-la-venta/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/tardaste-en-cotizar-perdiste-la-venta/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/tardaste-en-cotizar-perdiste-la-venta/" />
+    <lastmod>2026-07-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Te buscaron en Google antes de comprarte. Lo que vieron los espantó. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/te-buscaron-en-google-antes-de-comprarte/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/te-buscaron-en-google-antes-de-comprarte/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/te-buscaron-en-google-antes-de-comprarte/" />
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Los que más venden en tu rubro no son los mejores. Son los que mejor se muestran. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/los-que-mas-venden-no-son-los-mejores/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/los-que-mas-venden-no-son-los-mejores/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/los-que-mas-venden-no-son-los-mejores/" />
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Contestás lo mismo por WhatsApp 40 veces por día. Eso también es plata perdida. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/contestas-lo-mismo-por-whatsapp-40-veces-por-dia/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/contestas-lo-mismo-por-whatsapp-40-veces-por-dia/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/contestas-lo-mismo-por-whatsapp-40-veces-por-dia/" />
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Una reseña de 1 estrella sin responder: así perdés al próximo cliente antes de conocerlo -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/una-mala-resena-en-google-te-esta-costando-clientes/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/una-mala-resena-en-google-te-esta-costando-clientes/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/una-mala-resena-en-google-te-esta-costando-clientes/" />
+    <lastmod>2026-08-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Política de Privacidad -->
   <url>
     <loc>https://bapps.com.ar/es/privacidad/</loc>
