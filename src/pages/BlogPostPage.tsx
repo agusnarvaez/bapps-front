@@ -156,14 +156,10 @@ export default function BlogPostPage({ slug }: { slug: string }) {
           )}
 
           {/* Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05, duration: 0.6 }}
-            className="font-[family-name:var(--font-display)] text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl"
-          >
+          {/* ponytail: sin animación de entrada, el prerender la dejaba en opacity 0 */}
+          <h1 className="font-[family-name:var(--font-display)] text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl">
             {post.title}
-          </motion.h1>
+          </h1>
 
           {/* Meta */}
           <motion.div
