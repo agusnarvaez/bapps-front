@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { useLocale } from "next-intl";
 import { updateDocumentMetadata } from "@/lib/seo/metadata";
 import { getBlogPostBySlug } from "@/lib/sanity/blogPostQueries";
@@ -19,6 +18,7 @@ function formatDate(iso: string) {
   });
 }
 
+// ponytail: sin animaciones de entrada: el prerender guardaba su estado inicial (opacity 0)
 export default function BlogPostPage({ slug }: { slug: string }) {
   const locale = useLocale();
   const [post, setPost] = useState<BlogPost | null | undefined>(undefined);
@@ -113,11 +113,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
         <div className="relative mx-auto max-w-3xl px-6">
           {/* Breadcrumb */}
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
-            className="mb-8 flex items-center gap-2 text-sm text-foreground-muted"
+          <div className="mb-8 flex items-center gap-2 text-sm text-foreground-muted"
           >
             <button
               onClick={() => navigateTo(`/${locale}/`)}
@@ -134,15 +130,11 @@ export default function BlogPostPage({ slug }: { slug: string }) {
             </button>
             <span>/</span>
             <span className="truncate max-w-[200px] text-foreground">{post.title}</span>
-          </motion.div>
+          </div>
 
           {/* Tags */}
           {post.tags && post.tags.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="mb-5 flex flex-wrap gap-2"
+            <div className="mb-5 flex flex-wrap gap-2"
             >
               {post.tags.map((tag) => (
                 <span
@@ -152,21 +144,16 @@ export default function BlogPostPage({ slug }: { slug: string }) {
                   {tag}
                 </span>
               ))}
-            </motion.div>
+            </div>
           )}
 
           {/* Title */}
-          {/* ponytail: sin animación de entrada, el prerender la dejaba en opacity 0 */}
           <h1 className="font-[family-name:var(--font-display)] text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl">
             {post.title}
           </h1>
 
           {/* Meta */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.5 }}
-            className="mt-5 flex flex-wrap items-center gap-3 text-sm text-foreground-muted"
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-foreground-muted"
           >
             <div className="flex items-center gap-1.5">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4" aria-hidden="true">
@@ -189,7 +176,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
             )}
             <span>·</span>
             <span>Por Agustín Narvaez</span>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -197,11 +184,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
       {post.coverImage && (
         <section className="mb-12">
           <div className="mx-auto max-w-3xl px-6">
-            <motion.img
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              src={post.coverImage}
+            <img src={post.coverImage}
               alt={post.title}
               loading="lazy"
               decoding="async"
@@ -214,14 +197,10 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
       {/* Article content */}
       <article className="pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.6 }}
-          className="mx-auto max-w-3xl px-6"
+        <div className="mx-auto max-w-3xl px-6"
         >
           <PortableTextRenderer blocks={post.content} />
-        </motion.div>
+        </div>
       </article>
 
       {/* CTA */}
