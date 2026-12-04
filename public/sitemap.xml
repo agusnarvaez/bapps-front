@@ -155,4 +155,20 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <!-- Blog: Ya te clavaron una vez: cómo elegir una agencia de desarrollo web sin que te vuelva a pasar -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/como-elegir-agencia-de-desarrollo-web-sin-que-te-claven/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/como-elegir-agencia-de-desarrollo-web-sin-que-te-claven/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/como-elegir-agencia-de-desarrollo-web-sin-que-te-claven/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Facturaste más que nunca y no te quedó un peso: cómo saber si tu negocio es rentable -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/como-saber-si-tu-negocio-es-rentable/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/como-saber-si-tu-negocio-es-rentable/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/como-saber-si-tu-negocio-es-rentable/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
