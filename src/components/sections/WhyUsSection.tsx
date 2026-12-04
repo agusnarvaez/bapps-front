@@ -57,7 +57,7 @@ export default function WhyUsSection() {
   const { ref, inView } = useInView({ threshold: 0.1 });
 
   return (
-    <section id="por-que-nosotros" className="relative py-32">
+    <section id="por-que-nosotros" className="relative overflow-x-clip py-32">
       {/* Background accent */}
       <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-yellow/3 to-transparent" />
 

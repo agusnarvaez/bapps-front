@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import { useInView } from "@/hooks/useInView";
-import TiltCard from "@/components/ui/TiltCard";
 import { navigateTo } from "@/lib/router";
 
 const serviceKeys = [
@@ -89,7 +88,7 @@ export default function ServicesSection() {
     setOpenKey((prev) => (prev === key ? null : key));
 
   return (
-    <section id="servicios" className="relative py-32">
+    <section id="servicios" className="relative overflow-x-clip py-32">
       {/* Background accent */}
       <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[800px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple/5 to-transparent" />
 
@@ -124,13 +123,12 @@ export default function ServicesSection() {
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.5 }}
               >
-                <TiltCard
+                <div
                   className={`group relative h-full overflow-hidden rounded-2xl border bg-background-secondary p-8 transition-[color,background-color,border-color,box-shadow] duration-500 ${
                     isOpen
                       ? "border-bapps-purple/50 bg-background-tertiary"
                       : "border-border hover:border-bapps-purple/30 hover:bg-background-tertiary"
                   }`}
-                  maxTilt={isOpen ? 0 : 6}
                 >
                   <div className="relative flex h-full flex-col">
                     {/* Icon */}
@@ -206,7 +204,7 @@ export default function ServicesSection() {
                       )}
                     </div>
                   </div>
-                </TiltCard>
+                </div>
               </motion.div>
             );
           })}
