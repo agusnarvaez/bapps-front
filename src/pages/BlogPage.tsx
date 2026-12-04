@@ -115,7 +115,7 @@ export default function BlogPage() {
       />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16">
+      <section className="relative overflow-x-clip pt-32 pb-16">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bapps-purple/[0.05] via-transparent to-transparent" />
         <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full scale-150 bg-radial-[closest-side] from-bapps-purple/8 to-transparent" />
 
