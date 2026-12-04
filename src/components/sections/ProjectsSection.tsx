@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/useInView";
 import type { Project } from "@/lib/data/types";
 import ProjectImage from "@/components/ui/ProjectImage";
+import Link from "next/link";
 import { getFeaturedProjectsLive } from "@/lib/sanity/live";
 
 export default function ProjectsSection({
@@ -96,7 +97,10 @@ export default function ProjectsSection({
             transition={{ delay: 0.2 + i * 0.1, duration: 0.6 }}
             className="group relative flex-shrink-0 snap-start"
           >
-            <div className="relative h-[420px] w-[340px] overflow-hidden rounded-2xl border border-border bg-background-secondary transition-all duration-500 hover:border-bapps-purple/30 sm:w-[400px]">
+            <Link
+              href={`/${locale}/projects/${project.slug}`}
+              className="relative block h-[420px] w-[340px] overflow-hidden rounded-2xl border border-border bg-background-secondary transition-all duration-500 hover:border-bapps-purple/30 sm:w-[400px]"
+            >
               {/* Image */}
               <div className="relative h-[55%] overflow-hidden">
                 <ProjectImage
@@ -147,18 +151,21 @@ export default function ProjectsSection({
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </div>
-            </div>
+            </Link>
           </motion.article>
         ))}
 
         {/* "View all" card */}
-        <motion.a
-          href={`/${locale}/projects`}
+        <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2 + projects.length * 0.1, duration: 0.6 }}
-          className="group flex h-[420px] w-[280px] flex-shrink-0 snap-start items-center justify-center rounded-2xl border border-dashed border-border transition-all duration-500 hover:border-bapps-purple/50 hover:bg-background-secondary"
+          className="flex-shrink-0 snap-start"
         >
+          <Link
+            href={`/${locale}/projects`}
+            className="group flex h-[420px] w-[280px] items-center justify-center rounded-2xl border border-dashed border-border transition-all duration-500 hover:border-bapps-purple/50 hover:bg-background-secondary"
+          >
           <div className="text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-bapps-purple/10 text-bapps-purple transition-all duration-300 group-hover:bg-bapps-purple/20">
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -169,7 +176,8 @@ export default function ProjectsSection({
               {t("viewAll")}
             </p>
           </div>
-        </motion.a>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
