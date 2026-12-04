@@ -143,14 +143,10 @@ export default function BlogPage() {
             <span className="text-sm font-medium text-bapps-purple-light">Blog · BApps</span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="font-[family-name:var(--font-display)] text-4xl tracking-tight sm:text-5xl md:text-6xl"
-          >
+          {/* ponytail: sin animación de entrada, el prerender la dejaba en opacity 0 */}
+          <h1 className="font-[family-name:var(--font-display)] text-4xl tracking-tight sm:text-5xl md:text-6xl">
             Recursos y guías
-          </motion.h1>
+          </h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
