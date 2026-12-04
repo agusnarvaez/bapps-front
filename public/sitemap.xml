@@ -257,4 +257,130 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Blog: Tu página web no te trae clientes. Pero no la cambiás porque ya la pagaste. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/tu-pagina-web-no-te-trae-clientes/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/tu-pagina-web-no-te-trae-clientes/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/tu-pagina-web-no-te-trae-clientes/" />
+    <lastmod>2026-08-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Tu negocio le vende a tu barrio. Con una web, le podría vender a todo el país. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/vender-todo-el-pais-sin-sucursal/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/vender-todo-el-pais-sin-sucursal/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/vender-todo-el-pais-sin-sucursal/" />
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Mandaste el link de tu página a un cliente grande. Y cruzaste los dedos. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/mandaste-el-link-a-un-cliente-grande-y-cruzaste-los-dedos/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/mandaste-el-link-a-un-cliente-grande-y-cruzaste-los-dedos/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/mandaste-el-link-a-un-cliente-grande-y-cruzaste-los-dedos/" />
+    <lastmod>2026-08-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Te preguntaron por tu página web en un asado. No tenías nada para mostrar. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/te-preguntaron-por-tu-pagina-web-en-un-asado/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/te-preguntaron-por-tu-pagina-web-en-un-asado/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/te-preguntaron-por-tu-pagina-web-en-un-asado/" />
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Faltan 6 semanas para el Día de la Madre y tu negocio todavía no vende online -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/dia-de-la-madre-negocio-no-vende-online/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/dia-de-la-madre-negocio-no-vende-online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/dia-de-la-madre-negocio-no-vende-online/" />
+    <lastmod>2026-09-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Instagram no es tuyo: por qué tu negocio necesita una página web propia -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/instagram-no-es-tuyo-necesitas-pagina-web-propia/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/instagram-no-es-tuyo-necesitas-pagina-web-propia/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/instagram-no-es-tuyo-necesitas-pagina-web-propia/" />
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Son las 11 de la noche y seguís cargando planillas: cuándo tu negocio necesita un sistema de gestión -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/cargando-planillas-a-la-noche-sistema-de-gestion/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/cargando-planillas-a-la-noche-sistema-de-gestion/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/cargando-planillas-a-la-noche-sistema-de-gestion/" />
+    <lastmod>2026-09-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Por qué tus clientes no vuelven (y vos ni siquiera tenés su número) -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/por-que-tus-clientes-no-vuelven/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/por-que-tus-clientes-no-vuelven/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/por-que-tus-clientes-no-vuelven/" />
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: ¿Cuánto vale tu negocio si mañana lo quisieras vender? -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/cuanto-vale-tu-negocio-si-lo-quisieras-vender/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/cuanto-vale-tu-negocio-si-lo-quisieras-vender/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/cuanto-vale-tu-negocio-si-lo-quisieras-vender/" />
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Hace 3 años que vas a digitalizar tu negocio "el año que viene". Hacé la cuenta. -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/digitalizar-tu-negocio-el-ano-que-viene/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/digitalizar-tu-negocio-el-ano-que-viene/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/digitalizar-tu-negocio-el-ano-que-viene/" />
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Cocinás vos, cobran ellos: cuánto te comen las comisiones de las apps de delivery -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/comisiones-apps-de-delivery-cuanto-te-comen/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/comisiones-apps-de-delivery-cuanto-te-comen/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/comisiones-apps-de-delivery-cuanto-te-comen/" />
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Tenés plata parada en el depósito y no sabés cuánta: control de stock para tu negocio -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/control-de-stock-plata-parada-en-el-deposito/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/control-de-stock-plata-parada-en-el-deposito/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/control-de-stock-plata-parada-en-el-deposito/" />
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Le fiás a tus clientes y la inflación la pagás vos: cómo controlar las cuentas corrientes -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/cuentas-corrientes-clientes-que-te-deben/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/cuentas-corrientes-clientes-que-te-deben/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/cuentas-corrientes-clientes-que-te-deben/" />
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Blog: Te reservaron y no vinieron: por qué tu negocio necesita un sistema de turnos online -->
+  <url>
+    <loc>https://bapps.com.ar/es/blog/turnos-vacios-sistema-de-turnos-online/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bapps.com.ar/es/blog/turnos-vacios-sistema-de-turnos-online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://bapps.com.ar/es/blog/turnos-vacios-sistema-de-turnos-online/" />
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
