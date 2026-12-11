@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
         Política de Privacidad
       </h1>
       <p className="mb-12 text-sm text-foreground-muted">
-        Última actualización: junio de 2026
+        Última actualización: diciembre de 2026
       </p>
 
       <div className="prose prose-invert max-w-none space-y-10 text-foreground-muted leading-relaxed">
@@ -60,8 +60,8 @@ export default function PrivacyPolicyPage() {
             2. Qué datos recopilamos
           </h2>
           <p>
-            El único dato personal que recopilamos es la información que vos
-            mismo nos enviás a través del formulario de contacto: nombre,
+            En este sitio, el único dato personal que recopilamos es la
+            información que vos mismo nos enviás a través del formulario de contacto: nombre,
             dirección de email y el mensaje que escribís. No recopilamos datos
             de navegación, no usamos cookies de rastreo y no instalamos ningún
             tipo de pixel publicitario.
@@ -134,7 +134,44 @@ export default function PrivacyPolicyPage() {
 
         <div>
           <h2 className="mb-3 text-xl font-semibold text-foreground">
-            7. Cambios a esta política
+            7. Cimiento CRM y WhatsApp
+          </h2>
+          <p>
+            Cimiento es el sistema de BApps que usan las inmobiliarias para su
+            sitio y para registrar las consultas que reciben. Cuando una
+            inmobiliaria conecta su número de WhatsApp Business, BApps recibe,
+            a través de la plataforma de WhatsApp Business de Meta, los
+            mensajes de ese número: el nombre de perfil y el teléfono de quien
+            escribe, el texto de los mensajes y las respuestas de la
+            inmobiliaria.
+          </p>
+          <p className="mt-3">
+            BApps trata esos datos por cuenta de cada inmobiliaria, que es la
+            responsable de la base de datos, y solo para registrar la consulta,
+            asignarla a un agente y avisarle por email. Cada inmobiliaria ve
+            únicamente sus propias consultas. No los vendemos, no los cedemos a
+            terceros, no los usamos para publicidad ni para entrenar modelos de
+            inteligencia artificial. Se guardan en nuestros servidores y se
+            borran a los 12 meses de la última consulta.
+          </p>
+          <p className="mt-3">
+            <strong className="text-foreground">Borrado de datos:</strong> para
+            que eliminemos tus mensajes y tus datos de contacto, escribí a{" "}
+            <a
+              href="mailto:contacto@bapps.com.ar"
+              className="text-bapps-purple-light hover:underline"
+            >
+              contacto@bapps.com.ar
+            </a>{" "}
+            con el número desde el que escribiste, o pedíselo a la
+            inmobiliaria. Los borramos en menos de 48 horas. Si una
+            inmobiliaria desconecta su número, dejamos de recibir sus mensajes.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="mb-3 text-xl font-semibold text-foreground">
+            8. Cambios a esta política
           </h2>
           <p>
             Si cambiamos algo relevante, actualizamos la fecha de esta página.
