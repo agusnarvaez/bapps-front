@@ -11,7 +11,8 @@ permissions:
   contents: read
 jobs:
   tag:
-    if: github.event_name == 'push'
+    # Desde una rama (push o el dispatch del automerge de Dependabot) crea el tag; desde un tag, deploya.
+    if: github.ref_type == 'branch'
     runs-on: ${{ vars.BAPPS_RUNNER || 'ubuntu-latest' }}
     permissions: { contents: write, actions: write }
     steps:
@@ -20,7 +21,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
           gh workflow run deploy-prod.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.ref_type == 'tag'
     uses: agusnarvaez/bapps-workflows/.github/workflows/deploy-vps.yml@v1
     with: { app: bapps-front, env: prod, health-url: 'https://bapps.com.ar/version.json', build-dir: dist, build-command: 'NEXT_PUBLIC_MAILING_API_URL=https://mailing-api.bapps.com.ar pnpm build:prerender' }
     secrets: inherit
