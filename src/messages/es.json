@@ -233,7 +233,8 @@
     "tagline": "Transformamos ideas en experiencias digitales.",
     "rights": "Todos los derechos reservados.",
     "links": {
-      "privacy": "Privacidad"
+      "privacy": "Privacidad",
+      "cookies": "Cookies"
     }
   },
   "notFound": {
@@ -241,5 +242,16 @@
     "subtitle": "404",
     "description": "Parece que este cohete se perdió en el espacio.",
     "backHome": "Volver al inicio"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Uso Google Analytics para saber cómo se usa el sitio, sólo si lo aceptás.",
+    "more": "Más info",
+    "reject": "Rechazar",
+    "accept": "Aceptar"
+  },
+  "whatsapp": {
+    "label": "Consultar por WhatsApp",
+    "message": "Hola! Vengo de bapps.com.ar y quiero consultar por un proyecto."
   }
 }

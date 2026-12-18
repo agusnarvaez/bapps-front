@@ -233,7 +233,8 @@
     "tagline": "Turning ideas into digital experiences.",
     "rights": "All rights reserved.",
     "links": {
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "cookies": "Cookies"
     }
   },
   "notFound": {
@@ -241,5 +242,16 @@
     "subtitle": "404",
     "description": "Looks like this rocket got lost in space.",
     "backHome": "Back to home"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "I use Google Analytics to understand how the site is used, only if you accept.",
+    "more": "Learn more",
+    "reject": "Reject",
+    "accept": "Accept"
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "message": "Hi! I found you on bapps.com.ar and would like to ask about a project."
   }
 }

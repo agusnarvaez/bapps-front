@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { handlePageNav, handleSectionNav } from "@/lib/navClick";
+import { GTM_ID, resetConsent } from "@/lib/analytics";
 
 const sectionLinks = [
   { key: "servicios" as const, label: "Servicios" },
@@ -119,6 +120,15 @@ export default function Footer() {
             >
               {t("links.privacy")}
             </a>
+            {GTM_ID && (
+              <button
+                type="button"
+                onClick={resetConsent}
+                className="text-xs text-foreground-subtle transition-colors hover:text-foreground-muted"
+              >
+                {t("links.cookies")}
+              </button>
+            )}
           </div>
         </div>
       </div>
