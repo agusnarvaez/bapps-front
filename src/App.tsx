@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import CookieBanner from "@/components/layout/CookieBanner";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import CustomCursor from "@/components/animations/CustomCursor";
 import PageTransition from "@/components/animations/PageTransition";
@@ -138,6 +140,8 @@ function LocaleShell({
         </main>
         <Footer />
       </SmoothScroll>
+      <WhatsAppButton />
+      <CookieBanner />
     </NextIntlClientProvider>
   );
 }
