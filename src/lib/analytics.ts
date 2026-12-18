@@ -4,8 +4,9 @@
 
 const PUBLIC_ENV = import.meta.env as Record<string, string | undefined>;
 
-// ponytail: el ID de GTM es público (va en el HTML de cualquier sitio que lo use).
-export const GTM_ID = (PUBLIC_ENV.NEXT_PUBLIC_GTM_ID ?? "").trim();
+// El ID de GTM es público (va en el HTML de cualquier sitio que lo use). NEXT_PUBLIC_GTM_ID lo pisa
+// (vacío lo apaga, como en los tests).
+export const GTM_ID = (PUBLIC_ENV.NEXT_PUBLIC_GTM_ID ?? "GTM-KZJBDR9D").trim();
 
 const STORAGE_KEY = "bapps-consent";
 export const CONSENT_RESET_EVENT = "bapps:consent-reset";
