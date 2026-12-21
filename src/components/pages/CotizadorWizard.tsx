@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -183,6 +184,7 @@ export default function CotizadorWizard() {
         throw new Error(`Mailing API responded with status ${response.status}`);
       }
 
+      trackEvent("generate_lead", { form: "cotizador", project_type: data.projectType });
       setSent(true);
     } catch (error) {
       console.error("Contact form send failed", error);

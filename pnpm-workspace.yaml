@@ -5,3 +5,7 @@ allowBuilds:
   puppeteer: true
   sharp: true
   unrs-resolver: true
+
+overrides:
+  # GHSA-rfgr-cjwv-66j6 (semver 6.3.1, transitiva de babel): sacar cuando las dependencias pidan >= 6.3.2.
+  semver@6: ^6.3.2

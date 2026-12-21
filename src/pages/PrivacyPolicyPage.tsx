@@ -62,9 +62,9 @@ export default function PrivacyPolicyPage() {
           <p>
             En este sitio, el único dato personal que recopilamos es la
             información que vos mismo nos enviás a través del formulario de contacto: nombre,
-            dirección de email y el mensaje que escribís. No recopilamos datos
-            de navegación, no usamos cookies de rastreo y no instalamos ningún
-            tipo de pixel publicitario.
+            dirección de email y el mensaje que escribís. Si aceptás las cookies,
+            además medimos cómo se usa el sitio con Google Analytics (ver
+            Cookies). Si las rechazás, no se carga ninguna etiqueta de Google.
           </p>
         </div>
 
@@ -96,6 +96,14 @@ export default function PrivacyPolicyPage() {
             <strong className="text-foreground">Sanity CMS</strong>. Sanity no
             tiene acceso a los datos del formulario de contacto.
           </p>
+          <p className="mt-3">
+            Sólo si aceptás las cookies, cargamos{" "}
+            <strong className="text-foreground">Google Tag Manager</strong> y{" "}
+            <strong className="text-foreground">Google Analytics</strong>{" "}
+            (Google LLC, Estados Unidos), que reciben datos de navegación: páginas
+            vistas, dispositivo, país aproximado y clics en los botones de contacto.
+            Google también puede usarlos para medir anuncios de BApps.
+          </p>
         </div>
 
         <div>
@@ -125,10 +133,12 @@ export default function PrivacyPolicyPage() {
             6. Cookies
           </h2>
           <p>
-            Este sitio no usa cookies de rastreo ni publicidad. Sí puede usar
-            cookies de sesión estrictamente técnicas (por ejemplo, para recordar
-            preferencias de idioma), que no recopilan información personal y no
-            requieren consentimiento.
+            Usamos Google Analytics sólo si lo aceptás en el aviso de cookies.
+            Hasta que aceptes no se carga ninguna etiqueta de Google, y si
+            rechazás no se carga nunca. Podés cambiar tu elección cuando quieras
+            con el link &quot;Cookies&quot; al pie de cada página. Además, el sitio
+            guarda en tu navegador qué elegiste y puede usar cookies técnicas
+            (por ejemplo, el idioma), que no recopilan información personal.
           </p>
         </div>
 
