@@ -1,15 +1,27 @@
 const SITE = "https://bapps.com.ar";
 
 /**
+ * El slug termina en una ruta de archivo y en el XML del sitemap: con otra
+ * forma (`../`, `<`, espacios) se saltea y se avisa en el log.
+ *
+ * @param {{ slug?: string | null }} doc
+ */
+export function hasValidSlug({ slug }) {
+  const valid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug ?? "");
+  if (!valid) console.warn(`  ! invalid slug, skipping: ${JSON.stringify(slug)}`);
+  return valid;
+}
+
+/**
  * Deja en el sitemap exactamente las notas publicadas en Sanity: suma las que
  * faltan y saca las que no están publicadas (la tarea semanal agrega la URL
  * cuando la nota todavía es borrador, y sin esto saldría una página 404).
  *
  * @param {string} sitemap
- * @param {{ slug?: string, _updatedAt: string }[]} posts notas publicadas
+ * @param {{ slug: string, _updatedAt: string }[]} posts notas publicadas, con slug válido
  */
 export function syncBlogPosts(sitemap, posts) {
-  const pending = new Map(posts.filter((p) => p.slug).map((p) => [p.slug, p]));
+  const pending = new Map(posts.map((p) => [p.slug, p]));
   const published = new Set(pending.keys());
 
   const synced = sitemap.replace(
