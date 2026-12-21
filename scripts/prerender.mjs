@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Prerenders all routes from public/sitemap.xml into dist/.
+ * Prerenders all routes from public/sitemap.xml, plus the blog posts and
+ * projects published in Sanity, into dist/.
  * Runs AFTER pnpm build. Each route gets its own dist/{route}/index.html
  * so nginx serves it as a static file — visible to all crawlers.
  *
@@ -15,6 +16,7 @@ import { spawn, execSync } from "child_process";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
+import { syncBlogPosts } from "./blog-sitemap.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -28,13 +30,8 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 
-// Extract unique pathnames from sitemap
-const sitemap = readFileSync(resolve(ROOT, "public/sitemap.xml"), "utf-8");
-const routes = new Set(
-  [...sitemap.matchAll(/<loc>https?:\/\/bapps\.com\.ar(\/[^<]+)<\/loc>/g)].map(
-    (m) => m[1]
-  )
-);
+let sitemap = readFileSync(resolve(ROOT, "public/sitemap.xml"), "utf-8");
+const routes = new Set();
 
 // ponytail: project detail pages are Sanity-driven and never in the
 // hand-maintained sitemap, so they were never prerendered — Google only
@@ -48,7 +45,17 @@ if (projectId) {
     dataset: env.NEXT_PUBLIC_SANITY_DATASET || "production",
     apiVersion: env.NEXT_PUBLIC_SANITY_API_VERSION || "2024-01-01",
     useCdn: false,
+    // Los borradores ya tienen publishedAt: lo que los deja afuera es esto.
+    perspective: "published",
   });
+  const posts = await sanity.fetch(
+    `*[_type == "blogPost" && defined(publishedAt)]{ "slug": slug.current, _updatedAt }`
+  );
+  // Cero notas es un error de Sanity o de config: no borrar el blog entero.
+  if (posts.length === 0) throw new Error("Sanity returned no published blog posts");
+  sitemap = syncBlogPosts(sitemap, posts);
+  console.log(`  + ${posts.length} blog post(s) from Sanity (prerender + sitemap)`);
+
   const projects = await sanity.fetch(
     `*[_type == "project" && defined(publishedAt)]{ "slug": slug.current, _updatedAt }`
   );
@@ -73,7 +80,12 @@ if (projectId) {
   );
   console.log(`  + ${projects.length} project page(s) from Sanity (prerender + sitemap)`);
 } else {
-  console.warn("  ! NEXT_PUBLIC_SANITY_PROJECT_ID not set — skipping project pages");
+  console.warn("  ! NEXT_PUBLIC_SANITY_PROJECT_ID not set — skipping Sanity blog posts and project pages");
+}
+
+// Unique pathnames from the sitemap (static pages + blog)
+for (const [, path] of sitemap.matchAll(/<loc>https?:\/\/bapps\.com\.ar(\/[^<]+)<\/loc>/g)) {
+  routes.add(path);
 }
 
 console.log(`Prerendering ${routes.size} routes...\n`);
