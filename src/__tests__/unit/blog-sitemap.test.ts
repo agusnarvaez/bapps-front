@@ -1,10 +1,20 @@
-import { describe, expect, it } from "vitest";
-import { syncBlogPosts } from "../../../scripts/blog-sitemap.mjs";
+import { describe, expect, it, vi } from "vitest";
+import { hasValidSlug, syncBlogPosts } from "../../../scripts/blog-sitemap.mjs";
 
 const url = (path: string) =>
   `  <!-- ${path} -->\n  <url>\n    <loc>https://bapps.com.ar${path}</loc>\n  </url>\n`;
 const locs = (xml: string) =>
   [...xml.matchAll(/<loc>https:\/\/bapps\.com\.ar([^<]+)<\/loc>/g)].map((m) => m[1]);
+
+describe("hasValidSlug", () => {
+  it("acepta sólo minúsculas, números y guiones", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(hasValidSlug({ slug: "control-de-caja-2026" })).toBe(true);
+    for (const slug of ["../../etc", "a/b", "..", "a</loc>", "con espacio", "", null, undefined]) {
+      expect(hasValidSlug({ slug })).toBe(false);
+    }
+  });
+});
 
 describe("syncBlogPosts", () => {
   it("suma las publicadas que faltan, sin duplicar, y saca los borradores", () => {

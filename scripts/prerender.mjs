@@ -16,7 +16,7 @@ import { spawn, execSync } from "child_process";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
-import { syncBlogPosts } from "./blog-sitemap.mjs";
+import { hasValidSlug, syncBlogPosts } from "./blog-sitemap.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -48,20 +48,19 @@ if (projectId) {
     // Los borradores ya tienen publishedAt: lo que los deja afuera es esto.
     perspective: "published",
   });
-  const posts = await sanity.fetch(
+  const posts = (await sanity.fetch(
     `*[_type == "blogPost" && defined(publishedAt)]{ "slug": slug.current, _updatedAt }`
-  );
+  )).filter(hasValidSlug);
   // Cero notas es un error de Sanity o de config: no borrar el blog entero.
   if (posts.length === 0) throw new Error("Sanity returned no published blog posts");
   sitemap = syncBlogPosts(sitemap, posts);
   console.log(`  + ${posts.length} blog post(s) from Sanity (prerender + sitemap)`);
 
-  const projects = await sanity.fetch(
+  const projects = (await sanity.fetch(
     `*[_type == "project" && defined(publishedAt)]{ "slug": slug.current, _updatedAt }`
-  );
+  )).filter(hasValidSlug);
   const entries = [];
   for (const { slug, _updatedAt } of projects) {
-    if (!slug) continue;
     routes.add(`/es/projects/${slug}`);
     // /en/projects/ enlaza acá: sin archivo prerenderizado nginx da 404.
     routes.add(`/en/projects/${slug}`);
