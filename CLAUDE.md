@@ -15,6 +15,8 @@ pnpm dev        # desarrollo local — SIEMPRE testear acá antes de build
 pnpm build      # genera dist/ para deploy
 pnpm test       # correr tests unitarios
 pnpm preview    # previsualizar el build de dist/
+pnpm social <slug>         # placas, PDF, video y textos de una nota (scripts/social/GUION.md)
+pnpm social:buffer <slug>  # manda esas piezas a Buffer como borradores, no publica
 ```
 
 ## Deploy
