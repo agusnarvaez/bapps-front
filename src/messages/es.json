@@ -9,65 +9,59 @@
     "contact": "Contacto",
     "quoteProject": "Hablemos",
     "scheduleCall": "Agendar llamada",
-    "process": "Cómo trabajamos",
+    "process": "Cómo trabajo",
     "blog": "Blog"
   },
   "hero": {
-    "title": "Convertimos ideas en software que vende",
-    "highlight": "vende",
-    "subtitle": "Diseño web y software a medida para empresas en Argentina. Un equipo comprometido, un proceso claro, resultados reales.",
+    "title": "Hago el sistema que hoy resolvés con Excel y WhatsApp",
+    "subtitle": "Diseño web y software a medida para empresas en Argentina. Sitios, tiendas y sistemas hechos por la misma persona que te los cotiza.",
     "badge": "Diseño web · Apps a medida · Argentina",
-    "cta": "Contanos tu idea",
-    "ctaSchedule": "Agendar llamada",
-    "ctaSecondary": "Ver proyectos",
-    "navServices": "Servicios",
-    "navProcess": "Cómo trabajamos"
+    "cta": "Contame tu idea",
+    "ctaSecondary": "Ver proyectos"
   },
   "services": {
     "badge": "Servicios",
-    "title": "Lo que construimos",
-    "subtitle": "Cada servicio está pensado para resolver un problema real de tu negocio — no para completar un catálogo.",
-    "expand": "Ver tecnologías",
-    "collapse": "Cerrar",
+    "title": "Qué hago",
+    "subtitle": "Cada servicio parte de un problema concreto de tu negocio.",
     "items": {
       "webApps": {
         "title": "Tu sistema a medida",
-        "description": "Tu competencia usa las mismas herramientas genéricas. Vos podés tener algo hecho exactamente para tu negocio — que trabaja cómo vos trabajás, no al revés.",
-        "detail": "Aplicación web · Dashboard · Sistema interno"
+        "description": "Un sistema hecho para tu negocio, que trabaja como vos trabajás y no al revés.",
+        "detail": "Aplicación web, panel de control, sistema interno"
       },
       "mobileApps": {
         "title": "App para tu celular",
-        "description": "Tus clientes en iOS y Android desde una sola base de código. Sin pagar el doble por dos proyectos separados, sin sacrificar calidad en ninguno.",
-        "detail": "iOS · Android · App móvil"
+        "description": "Tus clientes en iOS y Android con un solo desarrollo, sin pagar dos proyectos separados.",
+        "detail": "App móvil para iOS y Android"
       },
       "landingPages": {
         "title": "Tu vitrina digital",
-        "description": "Cada visita que rebota es plata que perdés. Diseñamos páginas que convierten visitantes en clientes — optimizadas para Google desde el día uno.",
-        "detail": "Página web · SEO · Conversión"
+        "description": "Una página que explica lo que hacés y lleva a la consulta, preparada para Google desde el primer día.",
+        "detail": "Página web, SEO, conversión"
       },
       "ecommerce": {
         "title": "Tienda online",
-        "description": "Tu tienda no cierra a las 18hs. Pagos, stock y envíos en un solo lugar — preparate para vender mientras dormís y escalar cuando estés listo.",
-        "detail": "Tienda online · Pagos · Inventario"
+        "description": "Pagos, stock y envíos en un solo lugar. Tu tienda no cierra a las 18.",
+        "detail": "E-commerce, pagos, inventario"
       },
       "uiux": {
-        "title": "Que sea fácil y bonito",
-        "description": "Un diseño confuso pierde clientes. Diseñamos interfaces que cualquiera entiende en segundos y que dan ganas de volver — no de abandonar.",
-        "detail": "Diseño de interfaz · Prototipado · Experiencia de usuario"
+        "title": "Que sea fácil y lindo",
+        "description": "Pantallas que cualquiera entiende en segundos, con un prototipo para probar antes de programar.",
+        "detail": "Diseño web, prototipado, experiencia de usuario"
       },
       "consulting": {
-        "title": "Te ayudamos a decidir",
-        "description": "Antes de gastar en desarrollo, confirmamos que lo que querés construir sea lo correcto. Una hora de consultoría puede ahorrarte meses de trabajo mal orientado.",
-        "detail": "Consultoría · Arquitectura · Roadmap"
+        "title": "Te ayudo a decidir",
+        "description": "Antes de gastar en desarrollo, revisamos juntos si lo que querés construir es lo que necesitás.",
+        "detail": "Consultoría, arquitectura, plan de trabajo"
       }
     }
   },
   "projects": {
-    "title": "Proyectos destacados",
-    "subtitle": "Algunas de las experiencias que hemos creado.",
-    "viewAll": "Ver todos los proyectos",
-    "viewProject": "Ver proyecto",
-    "technologies": "Tecnologías"
+    "title": "Proyectos",
+    "subtitle": "Cómo estaba cada negocio y qué hice. Los que tienen la dirección subrayada ya están online.",
+    "before": "Cómo estaba",
+    "made": "Qué hice",
+    "viewAll": "Ver todos los proyectos"
   },
   "projectsPage": {
     "title": "Nuestros proyectos",
@@ -106,70 +100,52 @@
     }
   },
   "cta": {
-    "title": "¿Listo para arrancar?",
-    "subtitle": "Contanos tu idea. Primera consulta sin costo, sin compromiso.",
-    "button": "Hablemos"
+    "title": "Contame qué hacés hoy a mano",
+    "subtitle": "La primera consulta no tiene costo ni compromiso.",
+    "button": "Contame tu idea",
+    "schedule": "Agendar llamada"
   },
   "process": {
-    "badge": "Nuestro proceso",
-    "title": "Cómo trabajamos",
-    "subtitle": "Un proceso claro, sin sorpresas. Sabés exactamente en qué estamos en todo momento.",
+    "title": "Cómo trabajo",
+    "subtitle": "Sabés en todo momento en qué estoy.",
     "steps": {
       "discovery": {
-        "number": "01",
-        "title": "Entendemos tu idea",
-        "description": "Una llamada para conocer tu negocio, tus usuarios y qué necesitás que el software haga por vos. Sin tecnicismos, sin compromisos.",
+        "title": "Entiendo tu idea",
+        "description": "Una llamada para conocer tu negocio y qué necesitás que el software haga por vos. Sin tecnicismos.",
         "timeframe": "1 semana"
       },
       "design": {
-        "number": "02",
-        "title": "Diseñamos juntos",
-        "description": "Antes de escribir una línea de código, te mostramos cómo va a funcionar. Un prototipo navegable que podés tocar, probar y aprobar.",
+        "title": "Lo diseñamos juntos",
+        "description": "Antes de programar te muestro cómo va a funcionar, en un prototipo que podés probar y aprobar.",
         "timeframe": "1–2 semanas"
       },
       "development": {
-        "number": "03",
-        "title": "Construimos en sprints",
-        "description": "Entregas cada 2 semanas. Ves el avance en vivo, pedís cambios antes de que se consolide. Sin cajas negras, sin sorpresas al final.",
+        "title": "Lo construyo por partes",
+        "description": "Una entrega cada 2 semanas. Ves el avance en vivo y pedís cambios a tiempo.",
         "timeframe": "2–12 semanas"
       },
       "launch": {
-        "number": "04",
-        "title": "Lanzamos y acompañamos",
-        "description": "Lo ponemos en producción, te capacitamos y quedamos disponibles. No desaparecemos cuando el proyecto termina — eso es lo que nos diferencia.",
+        "title": "Lo publico y te acompaño",
+        "description": "Lo pongo online, te enseño a usarlo y quedo disponible.",
         "timeframe": "Siempre"
       }
     }
   },
   "whyUs": {
-    "badge": "Por qué BApps",
-    "title": "Por qué elegirnos",
-    "subtitle": "No somos la opción más barata. Somos la más confiable.",
-    "disclaimer": "Cada proyecto que tomamos tiene el compromiso total del equipo, de principio a fin.",
-    "reasons": {
-      "dedicated": {
-        "title": "Un equipo, no un freelancer",
-        "description": "Siempre hay alguien disponible. Nunca dependés de una sola persona que puede desaparecer o tener otra prioridad."
-      },
-      "ownCode": {
-        "title": "Código propio, sin subcontratos",
-        "description": "El equipo que cotiza es el que construye. Sin terceros ocultos, sin sorpresas de calidad a mitad de camino."
+    "title": "Tres compromisos",
+    "subtitle": "Los mantengo en cada proyecto, de principio a fin.",
+    "items": {
+      "price": {
+        "title": "Precio claro",
+        "description": "Tenés el presupuesto desde el primer día. Si algo cambia, te aviso antes de hacerlo."
       },
       "response": {
-        "title": "Respuesta en menos de 24hs",
-        "description": "Siempre. Una duda, un bug, un cambio urgente — alguien del equipo te responde ese mismo día."
+        "title": "Respuesta en menos de 24 hs",
+        "description": "Una duda, un error o un cambio urgente: te respondo ese mismo día."
       },
-      "transparent": {
-        "title": "Precios sin letra chica",
-        "description": "Presupuesto claro desde el día 1. Si algo cambia, te avisamos antes — nunca después de haberlo hecho."
-      },
-      "selective": {
-        "title": "Elegimos bien lo que tomamos",
-        "description": "No aceptamos todo. Si un proyecto no es para nosotros, te lo decimos con honestidad y te orientamos."
-      },
-      "partnership": {
-        "title": "Tu éxito es nuestro portafolio",
-        "description": "Cada proyecto entregado es nuestra mejor publicidad. Tenemos todos los incentivos para que te vaya bien."
+      "owner": {
+        "title": "Quien cotiza es quien construye",
+        "description": "Hablás siempre conmigo. No subcontrato ni paso tu proyecto a terceros."
       }
     }
   },
@@ -230,7 +206,7 @@
     "back": "Anterior"
   },
   "footer": {
-    "tagline": "Transformamos ideas en experiencias digitales.",
+    "tagline": "Sitios, tiendas y sistemas a medida para empresas argentinas.",
     "rights": "Todos los derechos reservados.",
     "links": {
       "privacy": "Privacidad",

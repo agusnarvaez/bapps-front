@@ -25,7 +25,7 @@ export default function LanguageToggle() {
           onClick={() => switchLocale(locale)}
           className={
             locale === currentLocale
-              ? "rounded-full bg-bapps-purple px-3 py-1 text-white transition-all duration-300"
+              ? "rounded-full bg-background-tertiary px-3 py-1 text-foreground transition-colors duration-200"
               : "rounded-full px-3 py-1 text-foreground-muted transition-colors duration-300 hover:text-foreground"
           }
           aria-label={`Switch to ${locale === "es" ? "Spanish" : "English"}`}

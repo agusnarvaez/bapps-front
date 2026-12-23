@@ -18,9 +18,9 @@ describe("Footer", () => {
   });
 
   it("renders footer links section", () => {
-    expect(screen.getByText("Servicios")).toBeInTheDocument();
-    expect(screen.getByText("Proyectos")).toBeInTheDocument();
-    expect(screen.getByText("Contacto")).toBeInTheDocument();
+    expect(screen.getByText("nav.services")).toBeInTheDocument();
+    expect(screen.getByText("nav.projects")).toBeInTheDocument();
+    expect(screen.getByText("nav.contact")).toBeInTheDocument();
   });
 
   it("renders social links with aria-labels", () => {

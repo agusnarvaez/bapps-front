@@ -9,65 +9,59 @@
     "contact": "Contact",
     "quoteProject": "Let's talk",
     "scheduleCall": "Book a call",
-    "process": "How we work",
+    "process": "How I work",
     "blog": "Blog"
   },
   "hero": {
-    "title": "We turn ideas into software that sells",
-    "highlight": "sells",
-    "subtitle": "Web design and custom software for businesses in Argentina. A committed team, a clear process, real results.",
+    "title": "I build the system you now run on Excel and WhatsApp",
+    "subtitle": "Web design and custom software for businesses in Argentina. Sites, online stores and systems, built by the same person who quotes them.",
     "badge": "Web design · Custom apps · Argentina",
-    "cta": "Tell us your idea",
-    "ctaSchedule": "Book a call",
-    "ctaSecondary": "View projects",
-    "navServices": "Our services",
-    "navProcess": "How we work"
+    "cta": "Tell me your idea",
+    "ctaSecondary": "View projects"
   },
   "services": {
     "badge": "Services",
-    "title": "What we build",
-    "subtitle": "Each service is designed to solve a real business problem — not to fill a catalog.",
-    "expand": "See technologies",
-    "collapse": "Close",
+    "title": "What I do",
+    "subtitle": "Every service starts from a specific problem in your business.",
     "items": {
       "webApps": {
         "title": "Your custom system",
-        "description": "Your competitors use the same generic tools. You can have something built exactly for your business — that works the way you work, not the other way around.",
-        "detail": "Web application · Dashboard · Internal tool"
+        "description": "A system made for your business, that works the way you work and not the other way around.",
+        "detail": "Web application, dashboard, internal tool"
       },
       "mobileApps": {
         "title": "App for your phone",
-        "description": "Your customers on iOS and Android from a single codebase. No paying double for two separate projects, no sacrificing quality on either platform.",
-        "detail": "iOS · Android · Mobile app"
+        "description": "Your customers on iOS and Android from a single build, without paying for two separate projects.",
+        "detail": "Mobile app for iOS and Android"
       },
       "landingPages": {
         "title": "Your digital storefront",
-        "description": "Every visitor who bounces is money lost. We design pages that convert visitors into customers — optimized for Google from day one.",
-        "detail": "Website · SEO · Conversion"
+        "description": "A page that explains what you do and leads to an inquiry, ready for Google from day one.",
+        "detail": "Website, SEO, conversion"
       },
       "ecommerce": {
         "title": "Online store",
-        "description": "Your store never closes. Payments, inventory, and shipping in one place — get ready to sell while you sleep and scale when you're ready.",
-        "detail": "Online store · Payments · Inventory"
+        "description": "Payments, stock and shipping in one place. Your store never closes.",
+        "detail": "E-commerce, payments, inventory"
       },
       "uiux": {
-        "title": "Easy and beautiful",
-        "description": "A confusing design loses customers. We build interfaces anyone understands in seconds and that make people want to come back — not leave.",
-        "detail": "Interface design · Prototyping · User experience"
+        "title": "Easy and good-looking",
+        "description": "Screens anyone understands in seconds, with a prototype to try before any code is written.",
+        "detail": "Web design, prototyping, user experience"
       },
       "consulting": {
-        "title": "We help you decide",
-        "description": "Before spending on development, we make sure what you want to build is the right call. One hour of consulting can save you months of misdirected work.",
-        "detail": "Consulting · Architecture · Roadmap"
+        "title": "I help you decide",
+        "description": "Before you spend on development, we check together that what you want to build is what you need.",
+        "detail": "Consulting, architecture, roadmap"
       }
     }
   },
   "projects": {
-    "title": "Featured projects",
-    "subtitle": "Some of the experiences we've built.",
-    "viewAll": "View all projects",
-    "viewProject": "View project",
-    "technologies": "Technologies"
+    "title": "Projects",
+    "subtitle": "How each business was running and what I built. The ones with an underlined address are already online.",
+    "before": "Before",
+    "made": "What I built",
+    "viewAll": "View all projects"
   },
   "projectsPage": {
     "title": "Our projects",
@@ -106,70 +100,52 @@
     }
   },
   "cta": {
-    "title": "Ready to get started?",
-    "subtitle": "Tell us your idea. First consultation is free, no commitment.",
-    "button": "Let's talk"
+    "title": "Tell me what you still do by hand",
+    "subtitle": "The first consultation is free, with no commitment.",
+    "button": "Tell me your idea",
+    "schedule": "Book a call"
   },
   "process": {
-    "badge": "Our process",
-    "title": "How we work",
-    "subtitle": "A clear process, no surprises. You know exactly where we are at every moment.",
+    "title": "How I work",
+    "subtitle": "You know what I am working on at every moment.",
     "steps": {
       "discovery": {
-        "number": "01",
-        "title": "We understand your idea",
-        "description": "A call to learn about your business, your users, and what you need the software to do for you. No jargon, no commitments.",
+        "title": "I understand your idea",
+        "description": "A call to learn about your business and what you need the software to do for you. No jargon.",
         "timeframe": "1 week"
       },
       "design": {
-        "number": "02",
-        "title": "We design together",
-        "description": "Before writing a single line of code, we show you exactly how it will work. A clickable prototype you can touch, test, and approve.",
+        "title": "We design it together",
+        "description": "Before writing code I show you how it will work, in a prototype you can try and approve.",
         "timeframe": "1–2 weeks"
       },
       "development": {
-        "number": "03",
-        "title": "We build in sprints",
-        "description": "Deliveries every 2 weeks. You see progress live, request changes before they're locked in. No black boxes, no end-of-project surprises.",
-        "timeframe": "4–12 weeks"
+        "title": "I build it in parts",
+        "description": "A delivery every 2 weeks. You see progress live and ask for changes in time.",
+        "timeframe": "2–12 weeks"
       },
       "launch": {
-        "number": "04",
-        "title": "We launch and stay",
-        "description": "We deploy, train you, and stay available. We don't disappear when the project ends — that's what sets us apart.",
+        "title": "I launch it and stay",
+        "description": "I put it online, teach you how to use it and stay available.",
         "timeframe": "Always"
       }
     }
   },
   "whyUs": {
-    "badge": "Why BApps",
-    "title": "Why choose us",
-    "subtitle": "We're not the cheapest option. We're the most reliable one.",
-    "disclaimer": "Every project we take on has the full commitment of the team, from start to finish.",
-    "reasons": {
-      "dedicated": {
-        "title": "A team, not a freelancer",
-        "description": "There's always someone available. You never depend on one person who might disappear or have other priorities."
-      },
-      "ownCode": {
-        "title": "Our own code, no subcontracts",
-        "description": "The team that quotes is the team that builds. No hidden third parties, no quality surprises halfway through."
+    "title": "Three commitments",
+    "subtitle": "I keep them on every project, from start to finish.",
+    "items": {
+      "price": {
+        "title": "Clear pricing",
+        "description": "You have the budget from day one. If something changes, I tell you before doing it."
       },
       "response": {
-        "title": "Response within 24 hours",
-        "description": "Always. A question, a bug, an urgent change — someone from the team responds that same day."
+        "title": "A reply within 24 hours",
+        "description": "A question, a bug or an urgent change: I answer that same day."
       },
-      "transparent": {
-        "title": "Pricing with no fine print",
-        "description": "Clear budget from day 1. If something changes, we tell you before — never after it's already done."
-      },
-      "selective": {
-        "title": "We choose our projects carefully",
-        "description": "We don't take everything. If a project isn't right for us, we'll say so honestly and point you in the right direction."
-      },
-      "partnership": {
-        "title": "Your success is our portfolio",
-        "description": "Every project we deliver is our best advertising. We have every incentive to make you succeed."
+      "owner": {
+        "title": "Whoever quotes it builds it",
+        "description": "You always talk to me. I do not subcontract or hand your project to third parties."
       }
     }
   },
@@ -230,7 +206,7 @@
     "back": "Back"
   },
   "footer": {
-    "tagline": "Turning ideas into digital experiences.",
+    "tagline": "Custom sites, online stores and systems for businesses in Argentina.",
     "rights": "All rights reserved.",
     "links": {
       "privacy": "Privacy",
