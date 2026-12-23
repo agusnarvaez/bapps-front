@@ -14,17 +14,16 @@ import {
   PROJECT_BY_SLUG_QUERY,
   PROJECT_SLUGS_QUERY,
 } from "./projectQueries";
-import { projects as fallbackProjects } from "@/lib/data";
 import type { SanityProjectDocument, Project } from "@/lib/data/types";
 
 /**
  * Fetch all published projects from Sanity.
- * Falls back to local data if Sanity is not configured.
+ * Empty when Sanity is not configured or does not answer: never made-up projects.
  */
 export async function getProjects(locale: "es" | "en"): Promise<Project[]> {
   if (!isSanityConfigured()) {
-    console.warn("[Sanity] Not configured. Using fallback data.");
-    return fallbackProjects;
+    console.warn("[Sanity] Not configured. No projects to show.");
+    return [];
   }
 
   try {
@@ -32,14 +31,11 @@ export async function getProjects(locale: "es" | "en"): Promise<Project[]> {
     const docs: SanityProjectDocument[] = await (sanityClient as any).fetch(
       PROJECTS_QUERY
     );
-    if (docs.length === 0) {
-      return fallbackProjects;
-    }
     const projects = mapSanityProjectsToProjects(docs, locale);
     return sortProjectsByOrder(projects);
   } catch (err) {
     console.error("[Sanity] Failed to fetch projects:", err);
-    return fallbackProjects;
+    return [];
   }
 }
 
@@ -60,9 +56,7 @@ export async function getProjectBySlug(
   locale: "es" | "en"
 ): Promise<Project | null> {
   if (!isSanityConfigured()) {
-    // Fallback to local data
-    const project = fallbackProjects.find((p) => p.slug === slug);
-    return project || null;
+    return null;
   }
 
   try {
@@ -74,8 +68,7 @@ export async function getProjectBySlug(
     return doc ? mapSanityProjectToProject(doc, locale) : null;
   } catch (err) {
     console.error("[Sanity] Failed to fetch project by slug:", err);
-    const project = fallbackProjects.find((p) => p.slug === slug);
-    return project || null;
+    return null;
   }
 }
 
@@ -84,20 +77,18 @@ export async function getProjectBySlug(
  */
 export async function getProjectSlugs(): Promise<string[]> {
   if (!isSanityConfigured()) {
-    return fallbackProjects.map((p) => p.slug);
+    return [];
   }
 
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const docs: SanityProjectDocument[] = await (sanityClient as any).fetch(PROJECT_SLUGS_QUERY);
-    const slugs = docs
+    return docs
       .map((d) => d.slug?.current)
       .filter((slug): slug is string => !!slug);
-
-    return slugs.length > 0 ? slugs : fallbackProjects.map((p) => p.slug);
   } catch (err) {
     console.error("[Sanity] Failed to fetch project slugs:", err);
-    return fallbackProjects.map((p) => p.slug);
+    return [];
   }
 }
 

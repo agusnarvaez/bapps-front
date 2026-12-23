@@ -1,46 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/useInView";
 import type { Project } from "@/lib/data/types";
 import ProjectImage from "@/components/ui/ProjectImage";
 import Link from "next/link";
-import { getFeaturedProjectsLive } from "@/lib/sanity/live";
 
 export default function ProjectsSection({
-  featuredProjects = [],
+  projects,
   locale,
 }: {
-  featuredProjects?: Project[];
+  /** null mientras responde Sanity */
+  projects: Project[] | null;
   locale: "es" | "en";
 }) {
   const t = useTranslations("projects");
   const { ref: headerRef, inView } = useInView({ threshold: 0.2 });
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [projects, setProjects] = useState(featuredProjects);
 
   const { scrollXProgress } = useScroll({ container: scrollContainerRef });
   const progressWidth = useTransform(scrollXProgress, [0, 1], ["0%", "100%"]);
-
-  useEffect(() => {
-    setProjects(featuredProjects);
-  }, [featuredProjects]);
-
-  useEffect(() => {
-    let active = true;
-
-    void getFeaturedProjectsLive(locale).then((liveProjects) => {
-      if (active) {
-        setProjects(liveProjects);
-      }
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [locale]);
 
   return (
     <section id="proyectos" className="relative py-32">
@@ -89,7 +70,13 @@ export default function ProjectsSection({
         aria-label="Featured projects carousel"
         tabIndex={0}
       >
-        {projects.map((project, i) => (
+        {/* El prerender espera a que no haya .animate-spin: así el HTML sale con los proyectos reales. */}
+        {!projects && (
+          <div className="flex h-[420px] w-[340px] flex-shrink-0 items-center justify-center sm:w-[400px]">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-bapps-purple border-t-transparent" />
+          </div>
+        )}
+        {projects?.map((project, i) => (
           <motion.article
             key={project.slug}
             initial={{ opacity: 0, y: 40 }}
@@ -159,7 +146,7 @@ export default function ProjectsSection({
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2 + projects.length * 0.1, duration: 0.6 }}
+          transition={{ delay: 0.2 + (projects?.length ?? 0) * 0.1, duration: 0.6 }}
           className="flex-shrink-0 snap-start"
         >
           <Link

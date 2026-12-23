@@ -1,42 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { projects, testimonials, services, stats } from "@/lib/data";
+import { testimonials, services, stats } from "@/lib/data";
 import type {
-  Project,
   Testimonial,
   Service,
 } from "@/lib/data/types";
 
 describe("Data integrity", () => {
-  describe("projects", () => {
-    it("has at least one project", () => {
-      expect(projects.length).toBeGreaterThan(0);
-    });
-
-    it("every project has required fields", () => {
-      projects.forEach((p: Project) => {
-        expect(p.slug).toBeTruthy();
-        expect(p.title).toBeTruthy();
-        expect(p.description).toBeTruthy();
-        expect(p.shortDescription).toBeTruthy();
-        expect(p.image).toBeTruthy();
-        expect(p.technologies.length).toBeGreaterThan(0);
-        expect(["webapp", "mobile", "landing", "ecommerce"]).toContain(
-          p.category
-        );
-        expect(typeof p.featured).toBe("boolean");
-      });
-    });
-
-    it("slugs are unique", () => {
-      const slugs = projects.map((p) => p.slug);
-      expect(new Set(slugs).size).toBe(slugs.length);
-    });
-
-    it("has at least one featured project", () => {
-      expect(projects.some((p) => p.featured)).toBe(true);
-    });
-  });
-
   describe("testimonials", () => {
     it("has at least one testimonial", () => {
       expect(testimonials.length).toBeGreaterThan(0);
