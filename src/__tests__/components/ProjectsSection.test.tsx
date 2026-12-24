@@ -24,7 +24,7 @@ describe("ProjectsSection", () => {
     expect(container.querySelector('a[href*="/projects/"]')).toBeNull();
   });
 
-  it("links every featured project to its page, and the last card to all projects", () => {
+  it("links every project to its page and shows all projects at the end", () => {
     const featured = projects.filter((p) => p.featured);
     render(<ProjectsSection projects={featured} locale="es" />);
 
@@ -34,9 +34,25 @@ describe("ProjectsSection", () => {
         `/es/projects/${project.slug}`
       );
     }
-    // "Ver todos" aparece en el encabezado y en la última tarjeta del carrusel
-    for (const viewAll of screen.getAllByText("projects.viewAll")) {
-      expect(viewAll.closest("a")).toHaveAttribute("href", "/es/projects");
-    }
+    expect(screen.getByText("projects.viewAll").closest("a")).toHaveAttribute("href", "/es/projects");
+  });
+
+  it("tells the problem of a case and only links to a site when it is online", () => {
+    const [online, offline] = projects;
+    render(
+      <ProjectsSection
+        projects={[
+          { ...online, url: "https://www.ejemplo.com/tienda", caseStudy: { problem: "Todo en un Excel" } },
+          { ...offline, url: undefined },
+        ]}
+        locale="es"
+      />
+    );
+
+    expect(screen.getByText("Todo en un Excel")).toBeInTheDocument();
+    const live = screen.getAllByRole("link").filter((a) => a.getAttribute("target") === "_blank");
+    expect(live).toHaveLength(1);
+    expect(live[0]).toHaveTextContent("ejemplo.com");
+    expect(live[0]).toHaveAttribute("href", "https://www.ejemplo.com/tienda");
   });
 });

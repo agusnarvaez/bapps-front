@@ -46,7 +46,7 @@ export default function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label={t("title")}
-      className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-md rounded-xl border border-border bg-background-secondary p-4 shadow-lg shadow-black/30 sm:left-6 sm:right-auto sm:mx-0"
+      className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-md rounded-xl border border-border bg-background-secondary p-4 shadow-lg shadow-black/30 sm:left-6 sm:right-auto sm:mx-0 lg:left-auto lg:right-24"
     >
       <p className="text-sm leading-relaxed text-foreground-muted">
         {t("text")}{" "}
@@ -65,7 +65,7 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => choose("granted")}
-          className={`${button} border border-bapps-purple bg-bapps-purple text-white hover:opacity-90`}
+          className={`${button} border border-bapps-purple bg-bapps-purple text-background hover:bg-bapps-purple-light`}
         >
           {t("accept")}
         </button>

@@ -40,11 +40,19 @@ export async function getProjects(locale: "es" | "en"): Promise<Project[]> {
 }
 
 /**
- * Fetch only featured projects for homepage carousel.
+ * Projects for the homepage: first the ones that tell which problem they solved
+ * (those already online on top), then the ones marked as featured in Sanity.
  */
-export async function getFeaturedProjects(locale: "es" | "en"): Promise<Project[]> {
-  const all = await getProjects(locale);
-  return all.filter((p) => p.featured).slice(0, 6); // Limit to 6 for performance
+export function pickHomeProjects(all: Project[]): Project[] {
+  const cases = all
+    .filter((p) => p.caseStudy?.problem)
+    .sort((a, b) => Number(!!b.url) - Number(!!a.url))
+    .slice(0, 3);
+  return [...cases, ...all.filter((p) => p.featured && !cases.includes(p)).slice(0, 6)];
+}
+
+export async function getHomeProjects(locale: "es" | "en"): Promise<Project[]> {
+  return pickHomeProjects(await getProjects(locale));
 }
 
 /**

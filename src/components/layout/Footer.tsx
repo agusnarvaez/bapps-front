@@ -7,8 +7,8 @@ import { handlePageNav, handleSectionNav } from "@/lib/navClick";
 import { GTM_ID, resetConsent } from "@/lib/analytics";
 
 const sectionLinks = [
-  { key: "servicios" as const, label: "Servicios" },
-  { key: "proyectos" as const, label: "Proyectos" },
+  { key: "proyectos" as const, label: "projects" as const },
+  { key: "servicios" as const, label: "services" as const },
 ];
 
 const socialLinks = [
@@ -36,6 +36,7 @@ const socialLinks = [
 
 export default function Footer() {
   const t = useTranslations("footer");
+  const tNav = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
@@ -61,7 +62,7 @@ export default function Footer() {
 
           {/* Links */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground-subtle">
+            <h3 className="text-sm font-semibold text-foreground">
               Links
             </h3>
             <div className="flex flex-col gap-2">
@@ -72,7 +73,7 @@ export default function Footer() {
                   onClick={(e) => handleSectionNav(e, locale, `#${key}`, isHome)}
                   className="text-sm text-foreground-muted transition-colors hover:text-bapps-purple"
                 >
-                  {label}
+                  {tNav(label)}
                 </a>
               ))}
               <a
@@ -80,14 +81,14 @@ export default function Footer() {
                 onClick={(e) => handlePageNav(e, `/${locale}/contact`)}
                 className="text-sm text-foreground-muted transition-colors hover:text-bapps-purple"
               >
-                Contacto
+                {tNav("contact")}
               </a>
             </div>
           </div>
 
           {/* Social */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground-subtle">
+            <h3 className="text-sm font-semibold text-foreground">
               Social
             </h3>
             <div className="flex gap-3">
@@ -98,7 +99,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground-muted transition-all duration-300 hover:border-bapps-purple hover:text-bapps-purple hover:shadow-lg hover:shadow-bapps-purple/10"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground-muted transition-colors duration-200 hover:border-border-hover hover:text-foreground"
                 >
                   {social.icon}
                 </a>
@@ -109,14 +110,14 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-          <p className="text-xs text-foreground-subtle">
+          <p className="text-xs text-foreground-muted">
             © {year} BApps. {t("rights")}
           </p>
           <div className="flex gap-6">
             <a
               href={`/${locale}/privacidad`}
               onClick={(e) => handlePageNav(e, `/${locale}/privacidad`)}
-              className="text-xs text-foreground-subtle transition-colors hover:text-foreground-muted"
+              className="text-xs text-foreground-muted transition-colors hover:text-foreground"
             >
               {t("links.privacy")}
             </a>
@@ -124,7 +125,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={resetConsent}
-                className="text-xs text-foreground-subtle transition-colors hover:text-foreground-muted"
+                className="text-xs text-foreground-muted transition-colors hover:text-foreground"
               >
                 {t("links.cookies")}
               </button>

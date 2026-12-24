@@ -10,9 +10,9 @@ import LanguageToggle from "@/components/layout/LanguageToggle";
 import { handlePageNav, handleSectionNav } from "@/lib/navClick";
 
 const navLinks = [
+  { key: "projects", hash: "#proyectos", page: "/projects", pageOnly: false },
   { key: "services", hash: "#servicios", page: null as string | null, pageOnly: false },
   { key: "process", hash: "#proceso", page: null as string | null, pageOnly: false },
-  { key: "projects", hash: "#proyectos", page: "/projects", pageOnly: false },
   { key: "blog", hash: "#blog", page: "/blog", pageOnly: true },
   { key: "contact", hash: "#contacto", page: "/contact", pageOnly: true },
 ];
@@ -143,7 +143,7 @@ export default function Header() {
             <a
               href={`/${locale}/contact`}
               onClick={(e) => handlePageNav(e, `/${locale}/contact`)}
-              className="ml-2 rounded-full bg-bapps-purple px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-bapps-purple-dark hover:shadow-lg hover:shadow-bapps-purple/25"
+              className="ml-2 rounded-full bg-bapps-purple px-6 py-2.5 text-sm font-semibold text-background transition-colors duration-200 hover:bg-bapps-purple-light"
             >
               {t("quoteProject")}
             </a>
@@ -257,7 +257,7 @@ export default function Header() {
                     handlePageNav(e, `/${locale}/contact`);
                     setMobileOpen(false);
                   }}
-                  className="rounded-full bg-bapps-purple px-10 py-3 text-lg font-semibold text-white transition-all hover:bg-bapps-purple-dark"
+                  className="rounded-full bg-bapps-purple px-10 py-3 text-lg font-semibold text-background transition-colors hover:bg-bapps-purple-light"
                 >
                   {t("quoteProject")}
                 </a>

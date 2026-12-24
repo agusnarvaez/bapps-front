@@ -9,13 +9,13 @@ import CTASection from "@/components/sections/CTASection";
 import { useTranslations } from "next-intl";
 import { updateDocumentMetadata } from "@/lib/seo/metadata";
 import { scrollToSection } from "@/lib/navClick";
-import { getFeaturedProjects } from "@/lib/sanity/queries";
+import { getHomeProjects } from "@/lib/sanity/queries";
 import type { Locale } from "@/lib/i18n/config";
 import type { Project } from "@/lib/data/types";
 
 export default function HomePage({ locale }: { locale: Locale }) {
   const t = useTranslations("metadata");
-  const [featuredProjects, setFeaturedProjects] = useState<Project[] | null>(null);
+  const [projects, setProjects] = useState<Project[] | null>(null);
 
   useEffect(() => {
     updateDocumentMetadata({
@@ -34,9 +34,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
   useEffect(() => {
     let active = true;
 
-    void getFeaturedProjects(locale).then((fetchedProjects) => {
+    void getHomeProjects(locale).then((fetchedProjects) => {
       if (active) {
-        setFeaturedProjects(fetchedProjects);
+        setProjects(fetchedProjects);
       }
     });
 
@@ -48,10 +48,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <HeroSection />
+      <ProjectsSection projects={projects} locale={locale} />
       <ServicesSection />
       <ProcessSection />
       <WhyUsSection />
-      <ProjectsSection projects={featuredProjects} locale={locale} />
       {/* <TestimonialsSection /> */}
       <CTASection />
     </>
