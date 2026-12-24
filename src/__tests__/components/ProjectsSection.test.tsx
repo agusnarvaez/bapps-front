@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { projects } from "@/lib/data";
+import { projects } from "../fixtures/projects";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 
 vi.mock("next-intl", () => ({
@@ -16,14 +16,17 @@ vi.stubGlobal(
   }
 );
 
-vi.mock("@/lib/sanity/live", () => ({
-  getFeaturedProjectsLive: () => new Promise(() => {}),
-}));
-
 describe("ProjectsSection", () => {
+  // El prerender congela el HTML cuando no queda ningún .animate-spin.
+  it("shows a spinner and no project while Sanity loads", () => {
+    const { container } = render(<ProjectsSection projects={null} locale="es" />);
+    expect(container.querySelector(".animate-spin")).toBeInTheDocument();
+    expect(container.querySelector('a[href*="/projects/"]')).toBeNull();
+  });
+
   it("links every featured project to its page, and the last card to all projects", () => {
     const featured = projects.filter((p) => p.featured);
-    render(<ProjectsSection featuredProjects={featured} locale="es" />);
+    render(<ProjectsSection projects={featured} locale="es" />);
 
     for (const project of featured) {
       expect(screen.getByText(project.title).closest("a")).toHaveAttribute(

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "./mocks";
-import { projects } from "@/lib/data";
+import { projects } from "../fixtures/projects";
 import ProjectsGrid from "@/components/pages/ProjectsGrid";
 
 describe("ProjectsGrid", () => {
@@ -25,7 +25,6 @@ describe("ProjectsGrid", () => {
   });
 
   it("renders project cards with titles", () => {
-    // Projects from data: "App de Gestión", "E-Commerce Premium", etc.
     expect(screen.getByText("App de Gestión")).toBeInTheDocument();
     expect(screen.getByText("E-Commerce Premium")).toBeInTheDocument();
   });
