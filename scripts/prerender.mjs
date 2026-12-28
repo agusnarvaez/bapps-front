@@ -17,6 +17,7 @@ import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import { hasValidSlug, syncBlogPosts } from "./blog-sitemap.mjs";
+import { assertPrerenderSucceeded, validatePage } from "./prerender-validation.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -149,21 +150,11 @@ async function prerender() {
       try {
         // 'load' is more reliable than 'networkidle2' for pages with
         // Three.js / WebGL animation loops that keep connections "active"
-        await page.goto(`${BASE}${route}`, {
+        const response = await page.goto(`${BASE}${route}`, {
           waitUntil: "load",
           timeout: 60_000,
         });
-
-        // Wait for React root to have content
-        await page.waitForSelector("#root > *", { timeout: 10_000 }).catch(() => {});
-
-        // Wait for blog post spinners to disappear (Sanity fetch)
-        await page
-          .waitForFunction(() => !document.querySelector(".animate-spin"), {
-            timeout: 15_000,
-            polling: 300,
-          })
-          .catch(() => {});
+        await validatePage(page, response);
 
         // Per-route fixes: canonical, og:url, lang attribute
         await page.evaluate(
@@ -200,6 +191,7 @@ async function prerender() {
   }
 
   console.log(`\n${ok} rendered, ${fail} failed.`);
+  assertPrerenderSucceeded(fail);
   console.log("CI (deploy-vps) publishes dist/ to the VPS.\n");
 }
 
