@@ -9,7 +9,7 @@ export default function NotFoundPage() {
   const locale = useLocale();
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+    <section data-not-found className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
       {/* Starfield background */}
       <div className="pointer-events-none absolute inset-0">
         {Array.from({ length: 60 }).map((_, i) => (
