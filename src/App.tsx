@@ -6,7 +6,6 @@ import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import CustomCursor from "@/components/animations/CustomCursor";
 import PageTransition from "@/components/animations/PageTransition";
-import LoadingScreen from "@/components/animations/LoadingScreen";
 import NotFoundContent from "@/components/pages/NotFoundContent";
 import ContactPage from "@/pages/ContactPage";
 import HomePage from "@/pages/HomePage";
@@ -131,7 +130,6 @@ function LocaleShell({
       >
         Skip to content
       </a>
-      <LoadingScreen />
       <SmoothScroll>
         <CustomCursor />
         <Header />

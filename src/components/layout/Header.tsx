@@ -56,9 +56,7 @@ export default function Header() {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open. Bail when closed instead of
-  // clearing overflow unconditionally — this runs on mount with
-  // mobileOpen=false too, and clearing there stomps LoadingScreen's lock.
+  // Lock body scroll while the mobile menu is open.
   useEffect(() => {
     if (!mobileOpen) return;
     document.body.style.overflow = "hidden";
