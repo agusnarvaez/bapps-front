@@ -14,7 +14,7 @@
     "build:prerender": "pnpm build && node scripts/prerender.mjs",
     "social": "node scripts/social/generate.mjs",
     "social:clips": "node scripts/social/clips.mjs",
-    "social:buffer": "node scripts/social/buffer.mjs",
+    "social:admin": "node --env-file=.env.local scripts/social/admin.mjs",
     "scout": "node scripts/agency/scout.mjs",
     "agency:queue": "node scripts/agency/build-queue.mjs",
     "agency:mockups": "node scripts/agency/mockup.mjs --all",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCaptions, buildSlides, captionsFromScript, clip, draftInputs, extractSections, NETWORKS, pickFile } from "../../../scripts/social/content.mjs";
+import { buildCaptions, buildSlides, captionsFromScript, clip, extractSections, pendingPosts, pickFile, socialPosts } from "../../../scripts/social/content.mjs";
 import { armarEscenas, estimar, prepararFrases } from "../../../scripts/social/short-guion.mjs";
 
 const block = (style: string, text: string, extra = {}) => ({
@@ -83,20 +83,39 @@ describe("contenido de redes", () => {
     expect(pickFile([file(1080, 1920, ""), file(720, 1280), file(540, 960)])).toEqual(file(720, 1280));
   });
 
-  it("manda todo a Buffer como borrador, con la pieza que va en cada red", () => {
-    const texts = { instagram: "ig", facebook: "fb", linkedin: "li", tiktok: "tt" };
-    const piece = { title: "Nota", texts, images: ["01.jpg", "02.jpg"], video: "video.mp4", pdf: "carrusel.pdf" };
-    const all = (from: object) => NETWORKS.flatMap((network) => draftInputs(network, from).map((draft) => ({ network, ...draft })));
+  const note = {
+    title: "Nota",
+    redes: { video: "v.mp4", textoVideo: "tt", vozIA: true, placas: ["1.jpg", "2.jpg"], textoInstagram: "ig", textoFacebook: "fb" },
+  };
+  const now = new Date("2027-01-05T01:30:00Z"); // lunes 4, 22:30 en Argentina
 
-    expect(all(piece).map(({ network, format }) => `${network} ${format}`)).toEqual([
-      "instagram carrusel",
-      "instagram reel",
-      "facebook carrusel",
-      "linkedin documento",
-      "tiktok video",
+  it("publica el video ya y las placas al otro día a las 12", () => {
+    expect(pendingPosts(note, {}, now).map(({ key, input }) => [key, input.mode, input.dueAt])).toEqual([
+      ["instagram_reel", "shareNow", undefined],
+      ["facebook_reel", "shareNow", undefined],
+      ["tiktok_video", "shareNow", undefined],
+      ["instagram_carrusel", "customScheduled", "2027-01-05T15:00:00.000Z"],
+      ["facebook_carrusel", "customScheduled", "2027-01-05T15:00:00.000Z"],
     ]);
-    expect(all(piece).every(({ input }) => input.saveToDraft === true && input.mode === "addToQueue")).toBe(true);
-    expect(all({ ...piece, video: null }).map(({ format }) => format)).toEqual(["carrusel", "carrusel", "documento"]);
+    const soloPlacas = { ...note, redes: { ...note.redes, video: null } };
+    expect(pendingPosts(soloPlacas, {}, now).map(({ input }) => input.mode)).toEqual(["shareNow", "shareNow"]);
+  });
+
+  it("no publica dos veces: sólo reintenta lo que Buffer rechazó", () => {
+    const estados = { instagram_reel: "publicado", facebook_reel: "dudoso", tiktok_video: "error", instagram_carrusel: "enviando", facebook_carrusel: "rechazado" };
+    const sent = Object.fromEntries(Object.entries(estados).map(([key, estado]) => [key, { estado }]));
+    expect(pendingPosts(note, sent, now).map(({ key }) => key)).toEqual(["tiktok_video"]);
+  });
+
+  it("no manda nada si faltan las piezas o su texto", () => {
+    expect(pendingPosts({ title: "Nota", redes: { video: "v.mp4", placas: ["1.jpg"] } }, {}, now)).toEqual([]);
+    expect(pendingPosts({ title: "Nota", redes: { placas: null, textoInstagram: "ig" } }, {}, now)).toEqual([]);
+  });
+
+  it("avisa que la voz es generada con IA", () => {
+    const metadata = Object.fromEntries(socialPosts(note).map(({ key, input }) => [key, input.metadata]));
+    expect(metadata.tiktok_video.tiktok).toEqual({ isBrandOrganic: true, isAiGenerated: true });
+    expect(metadata.instagram_reel.instagram.isAiGenerated).toBe(true);
   });
 });
 
@@ -132,11 +151,5 @@ describe("short narrado", () => {
     expect(pantallas[1].b).toBe(medidas[3].at);
     expect(nombres[0].b).toBe(medidas[3].at);
     expect(cierre).toBe(medidas[4].at);
-  });
-
-  it("avisa que la voz es generada con IA", () => {
-    const piece = { title: "T", texts: { tiktok: "x" }, images: [], video: "video.mp4", pdf: "", aiVoice: true };
-    expect(draftInputs("tiktok", piece)[0].input.metadata.tiktok).toEqual({ isBrandOrganic: true, isAiGenerated: true });
-    expect(draftInputs("instagram", piece)[0].input.metadata.instagram.isAiGenerated).toBe(true);
   });
 });
