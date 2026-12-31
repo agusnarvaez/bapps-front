@@ -1,0 +1,20 @@
+name: redes
+# Publica en Instagram, Facebook y TikTok las piezas de las notas publicadas en admin.bapps.com.ar.
+# Lo dispara deploy-prod.yml cuando la nota ya está online. Correrlo de nuevo no publica dos veces.
+on:
+  workflow_dispatch: {}
+concurrency: { group: redes, cancel-in-progress: false }
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ${{ vars.BAPPS_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 80   # el runner propio puede hacer esperar hasta 60 (cupo.sh)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 24, package-manager-cache: false }
+      - run: node scripts/social/publicar.mjs
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          SANITY_KEY_BAPPS_UPLOAD: ${{ secrets.SANITY_KEY_BAPPS_UPLOAD }}

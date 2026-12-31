@@ -14,9 +14,12 @@ arma placas básicas con los H2 y no hace video.
 5. Con todo bien, `pnpm social <slug> --voz`: narra y arma el video (unos 330 créditos de ElevenLabs, una vez).
    La voz queda guardada: después se cambia lo visual sin costo. Cambiar una palabra narrada vuelve a cobrar, y hay
    un tope de 2 narraciones por nota.
-6. `pnpm social:buffer <slug>`: crea los borradores en Buffer. No publica nada.
+6. `pnpm social:admin <slug>`: sube video, placas y textos al borrador de la nota. No publica nada.
 
-En `.env.local`: `PIXABAY_API_KEY`, `BUFFER_API_KEY` y `ELEVENLABS_API_KEY`.
+Todo sale al publicar la nota en https://admin.bapps.com.ar: primero la nota y, cuando ya está online, el video en
+Instagram, Facebook y TikTok (`redes.yml`). Las placas salen al otro día a las 12. Buffer trabaja por detrás.
+
+En `.env.local`: `PIXABAY_API_KEY`, `ELEVENLABS_API_KEY`, `SANITY_KEY_BAPPS_UPLOAD` y `BUFFER_API_KEY`.
 
 ## Formato
 
@@ -94,6 +97,6 @@ Reglas del short:
 - Clips: personas trabajando en un negocio, cuentas, papeles. Sin marcas ni logos visibles, sin billetes si hay alternativa,
   y sin nada que haga parecer que quien aparece recomienda bapps.
 - Textos: `{link}` se reemplaza por el link con UTM de cada red. Sólo en Facebook y LinkedIn: en Instagram y TikTok no se
-  puede tocar, va "link del perfil". El de TikTok también se usa en el reel de Instagram: corto y hasta 5 hashtags.
+  puede tocar, va "link del perfil". El de TikTok también se usa en los reels de Instagram y Facebook: corto y hasta 5 hashtags.
 - Español rioplatense, sin signos de apertura, en primera persona del singular (nunca "hicimos" ni "nuestro equipo").
 - Los números de ejemplo se aclaran como ejemplo. No inventar datos, clientes ni resultados.
