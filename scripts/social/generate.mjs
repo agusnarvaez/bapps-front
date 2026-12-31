@@ -3,10 +3,11 @@
  * Genera las piezas de redes de una nota del blog: carrusel (JPG + PDF) y textos.
  *
  * Uso:  pnpm social <slug>        una nota
+ *       pnpm social <slug> --voz   narra el short con ElevenLabs (gasta créditos una sola vez)
  *       pnpm social --latest      la última publicada
  *       pnpm social --list        lista los slugs
  *
- * Si existe social-out/<slug>/guion.json se usa eso: { titulo, placas, video, textos }.
+ * Si existe social-out/<slug>/guion.json se usa eso: { titulo, placas, short o video, textos }.
  * Lo escribe Claude al redactar la nota (formato en GUION.md); con `titulo` anda aunque la nota siga en borrador. Sin guion, placas y textos salen de los
  * H2 de la nota y no hay video.
  *
@@ -23,6 +24,7 @@ import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 import { buildCaptions, buildSlides, captionsFromScript } from "./content.mjs";
 import { slideHtml } from "./template.mjs";
+import { renderShort } from "./short.mjs";
 import { renderVideo } from "./video.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -125,6 +127,8 @@ const captions = script?.textos ? captionsFromScript(post.slug, script.textos) :
 for (const [network, text] of Object.entries(captions)) writeFileSync(resolve(outDir, `${network}.txt`), text);
 writeFileSync(resolve(outDir, "post.json"), JSON.stringify({ slug: post.slug, title: post.title, slides: slides.length }, null, 2));
 
-if (script?.video) await renderVideo(script.video, resolve(outDir, "video.mp4"), logo);
+let video = Boolean(script?.video);
+if (script?.short) video = await renderShort(script.short, outDir, logo, { generarVoz: process.argv.includes("--voz") });
+else if (video) await renderVideo(script.video, resolve(outDir, "video.mp4"), logo);
 
-console.log(`${slides.length} placas + carrusel.pdf${script?.video ? " + video.mp4" : ""} + textos en social-out/${post.slug}/`);
+console.log(`${slides.length} placas + carrusel.pdf${video ? " + video.mp4" : ""} + textos en social-out/${post.slug}/`);

@@ -107,7 +107,9 @@ const piece = {
   images: files.filter((file) => /^\d+\.jpg$/.test(file)).sort(),
   video: files.includes("video.mp4") ? "video.mp4" : null,
   pdf: "carrusel.pdf",
+  aiVoice: Boolean(JSON.parse(read("guion.json") ?? "{}").short),
 };
+if (!piece.video && piece.aiVoice) fail(`Al short le falta la voz. Corré: pnpm social ${slug} --voz`);
 
 if (flags.has("--dry-run")) {
   for (const service of NETWORKS) {
