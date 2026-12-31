@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildCaptions, buildSlides, captionsFromScript, clip, draftInputs, extractSections, NETWORKS, pickFile } from "../../../scripts/social/content.mjs";
+import { armarEscenas, estimar, prepararFrases } from "../../../scripts/social/short-guion.mjs";
 
 const block = (style: string, text: string, extra = {}) => ({
   _type: "block",
@@ -96,5 +97,46 @@ describe("contenido de redes", () => {
     ]);
     expect(all(piece).every(({ input }) => input.saveToDraft === true && input.mode === "addToQueue")).toBe(true);
     expect(all({ ...piece, video: null }).map(({ format }) => format)).toEqual(["carrusel", "carrusel", "documento"]);
+  });
+});
+
+describe("short narrado", () => {
+  const aviso = { nombre: "Juli", texto: "Estás?" };
+  const pantalla = { tipo: "listo", titulo: "Listo" };
+  const frases = [
+    { texto: "Hola, qué tal?", decir: "¿Hola, qué tal?", clip: 1, avisos: [aviso] },
+    { texto: "Entran y listo.", clip: 2, pantallas: [pantalla, { ...pantalla, en: "listo" }] },
+    { texto: "Eso es una agenda.", nombre: "Agenda" },
+    { texto: "Y sigue.", clip: 3 },
+  ];
+
+  it("suma el cierre y rechaza guiones que saldrían mal antes de pagar la voz", () => {
+    expect(prepararFrases({ frases })).toHaveLength(6);
+    const falla = (cambio: object) => () => prepararFrases({ frases: [{ ...frases[0], ...cambio }] });
+    expect(falla({ clip: undefined })).toThrow("clip");
+    expect(falla({ texto: "¿Hola?" })).toThrow("apertura");
+    expect(falla({ decir: "Hola" })).toThrow("mismas palabras");
+    expect(falla({ pantallas: [pantalla] })).toThrow("no las dos");
+    expect(falla({ avisos: [{ ...aviso, en: "chau" }] })).toThrow("chau");
+    expect(falla({ texto: "a".repeat(900), decir: undefined })).toThrow("máximo");
+  });
+
+  it("ubica cada palabra y mantiene la pantalla hasta que cambia la toma", () => {
+    const medidas = estimar(prepararFrases({ frases }));
+    expect(medidas[0].tiempos).toHaveLength(3);
+    expect(medidas[1].at).toBeCloseTo("¿Hola, qué tal?\n\n".length / 15);
+    const { tomas, avisos, pantallas, nombres, cierre } = armarEscenas(medidas, 60);
+    expect(tomas.map((toma: { b: number }) => toma.b)).toEqual([medidas[1].at, medidas[3].at, 60]);
+    expect(avisos[0].b).toBe(medidas[1].at);
+    expect(pantallas.map((p: { a: number }) => p.a)).toEqual([medidas[1].at, medidas[1].tiempos[2]]);
+    expect(pantallas[1].b).toBe(medidas[3].at);
+    expect(nombres[0].b).toBe(medidas[3].at);
+    expect(cierre).toBe(medidas[4].at);
+  });
+
+  it("avisa que la voz es generada con IA", () => {
+    const piece = { title: "T", texts: { tiktok: "x" }, images: [], video: "video.mp4", pdf: "", aiVoice: true };
+    expect(draftInputs("tiktok", piece)[0].input.metadata.tiktok).toEqual({ isBrandOrganic: true, isAiGenerated: true });
+    expect(draftInputs("instagram", piece)[0].input.metadata.instagram.isAiGenerated).toBe(true);
   });
 });

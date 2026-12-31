@@ -91,7 +91,7 @@ export function captionsFromScript(slug, texts) {
  * Los borradores de Buffer para una red. En `assets`, `id` es el nombre del archivo: buffer.mjs lo
  * cambia por el id que devuelve la subida. El título va como texto alternativo de las placas.
  */
-export function draftInputs(service, { title, texts, images, video, pdf }) {
+export function draftInputs(service, { title, texts, images, video, pdf, aiVoice = false }) {
   const draft = (format, text, assets, metadata) => ({
     format,
     input: { schedulingType: "automatic", mode: "addToQueue", saveToDraft: true, text, assets, ...(metadata && { metadata }) },
@@ -99,14 +99,16 @@ export function draftInputs(service, { title, texts, images, video, pdf }) {
   const carousel = images.map((id, i) => ({ image: { id, metadata: { altText: `${title} (placa ${i + 1} de ${images.length})` } } }));
   // La tapa sale del segundo 2,8: ahí la primera escena ya mostró el remate.
   const clip = video && [{ video: { id: video, metadata: { thumbnailOffset: 2800 } } }];
+  // TikTok e Instagram piden avisar cuando la voz es generada con IA.
+  const ai = aiVoice && { isAiGenerated: true };
   const drafts = {
     instagram: [
       texts.instagram && draft("carrusel", texts.instagram, carousel, { instagram: { type: "post", shouldShareToFeed: true } }),
-      clip && texts.tiktok && draft("reel", texts.tiktok, clip, { instagram: { type: "reel", shouldShareToFeed: true } }),
+      clip && texts.tiktok && draft("reel", texts.tiktok, clip, { instagram: { type: "reel", shouldShareToFeed: true, ...ai } }),
     ],
     facebook: [texts.facebook && draft("carrusel", texts.facebook, carousel, { facebook: { type: "post" } })],
     // isBrandOrganic: TikTok pide avisar cuando alguien promociona su propio negocio.
-    tiktok: [clip && texts.tiktok && draft("video", texts.tiktok, clip, { tiktok: { isBrandOrganic: true } })],
+    tiktok: [clip && texts.tiktok && draft("video", texts.tiktok, clip, { tiktok: { isBrandOrganic: true, ...ai } })],
     linkedin: [texts.linkedin && draft("documento", texts.linkedin, [{ document: { id: pdf, title } }])],
   };
   return drafts[service].filter(Boolean);
